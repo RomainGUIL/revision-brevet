@@ -15,6 +15,13 @@ Aucune installation : ouvrir `index.html` dans Chrome, Edge ou Firefox, ou publi
 | Exercices de maths | Générés à l'infini et corrigés : fractions, pourcentages, Pythagore, équations, conversions, probabilités, médiane. |
 | Thèmes à réviser | 49 thèmes avec une estimation tirée de leur présence dans les 5 sujets 2026 relus (métropole, Amérique du Nord, Antilles-Guyane, Asie, étranger). |
 | Oral | Simulateur et duel à deux avec 12 questions de jury, méthode de l'exposé. |
+| Vidéos de cours | 23 vidéos d'Yvan Monka intégrées (lecteur youtube-nocookie, chargé seulement au clic) pour les chapitres de maths, recherches ciblées sur des chaînes de professeurs pour les autres matières, et « mes passages » : l'élève note un moment précis de la vidéo et la relance à cet endroit. |
+| Schémas et explications | 46 schémas SVG dessinés pour l'application (Pythagore, Thalès, trigonométrie, fonctions, volumes, frises, institutions, atome, effet de serre…) et une explication détaillée (en clair, exemple, piège) pour chacune des 85 notions. |
+| Dictée audio | 10 dictées originales lues par la synthèse vocale du navigateur (écoute, dictée par groupes avec la ponctuation annoncée, relecture), corrigées mot à mot. |
+| Exercices de français | Conjugaison générée à l'infini (7 temps, 40 verbes dont 16 irréguliers), 39 phrases d'homophones, 20 accords du participe passé. |
+| Frise et dates | 40 repères d'histoire sur une frise, quiz « quelle date ? » et « remets dans l'ordre ». |
+| Simulateur de note | Contrôle continu 40 % + épreuves finales 60 % (session 2026 et suivantes), mention et note à viser aux épreuves. |
+| Nouveaux sujets | Sujets de référence 2027 (Éduscol, septembre 2026) et session de remplacement de septembre 2026, avec leurs liens. |
 | Méthode, pièges fréquents, lexique | Méthodes par épreuve avec exemples « réponse faible / réponse complète », erreurs classiques par matière, 43 mots du programme. |
 
 ## Fichiers
@@ -26,6 +33,10 @@ Aucune installation : ouvrir `index.html` dans Chrome, Edge ou Firefox, ou publi
 - `data/methode.js`, `data/oral.js`, `data/erreurs.js`, `data/glossaire.js` : méthode, oral, pièges, lexique.
 - `data/sans_objet.js` : structures vides pour les rubriques du BTS sans objet ici (TP, pentest, Python, anglais oral) ; ces pages sont retirées du menu.
 - `js/app.js`, `js/study.js` : logique (commune avec l'application BTS, adaptée) ; `css/style.css` : apparence (palette bleue).
+- `data/schemas.js`, `data/explic.js` : schémas SVG et explications détaillées des notions.
+- `data/videos.js` : vidéos YouTube par notion (identifiant, titre, auteur, début) et chaînes conseillées par matière.
+- `data/francais.js`, `data/frise.js` : dictées, homophones, accords, verbes ; repères chronologiques.
+- `js/plus.js` : pages Vidéos, Dictée audio, Exercices de français, Frise et dates, Simulateur de note, carte des nouveaux sujets.
 - `sw.js` : fonctionnement hors ligne (préfixe de cache `brevet:`). Changer `VERSION` après chaque mise à jour.
 
 ## Limites connues
@@ -33,4 +44,5 @@ Aucune installation : ouvrir `index.html` dans Chrome, Edge ou Firefox, ou publi
 - Une seule session au nouveau format (2026) : les estimations de « Thèmes à réviser » sont prudentes, pas des prédictions.
 - Les corrections ne sont pas officielles. Les textes littéraires des sujets restent protégés : seules de courtes citations sont reprises.
 - Le calendrier officiel du brevet 2027 n'était pas publié : la date par défaut (24 juin 2027) est indicative et se change dans « Réglages ».
-- Pas encore d'explications détaillées ni de schémas pour les flashcards (la carte affiche la réponse complète).
+- Les vidéos ne sont pas copiées : elles restent sur YouTube (connexion nécessaire). Les identifiants viennent des fiches d'Yvan Monka (maths-et-tiques.fr) ; si une vidéo est retirée par son auteur, le bouton « Ouvrir sur YouTube » et les recherches ciblées restent disponibles.
+- La dictée dépend des voix installées sur l'appareil (une voix française est recommandée). Le barème de la dictée est indicatif.

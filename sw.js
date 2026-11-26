@@ -2,10 +2,11 @@
    Les fichiers de l'application sont mis en cache à l'installation ; les PDF des sujets sont mis en cache la première fois qu'on les ouvre.
    Après une mise à jour de l'application, changer VERSION pour forcer le rafraîchissement du cache. */
 var PREFIX = 'brevet:' + self.registration.scope + ':';
-var VERSION = PREFIX + 'v1';
+var VERSION = PREFIX + 'v2';
 var ASSETS = 'brevet-assets:' + self.registration.scope;
 var FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.ico', 'icons/icon-32.png', 'icons/apple-touch-icon.png',
-  'data/questions.js', 'data/corrections.js', 'data/notions.js', 'data/entrainement.js', 'data/sans_objet.js', 'data/oral.js', 'data/methode.js', 'data/glossaire.js', 'data/erreurs.js', 'data/qcm.js', 'data/flash.js', 'js/study.js', 'js/config.js', 'css/study.css'];
+  'data/questions.js', 'data/corrections.js', 'data/notions.js', 'data/entrainement.js', 'data/sans_objet.js', 'data/oral.js', 'data/methode.js', 'data/glossaire.js', 'data/erreurs.js', 'data/qcm.js', 'data/flash.js', 'js/study.js', 'js/config.js', 'css/study.css',
+  'data/schemas.js', 'data/explic.js', 'data/videos.js', 'data/frise.js', 'data/francais.js', 'js/plus.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) { return Promise.all(keys.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== VERSION; }).map(async function (k) {

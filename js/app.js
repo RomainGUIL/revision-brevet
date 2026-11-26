@@ -34,7 +34,7 @@ var STORE_KEY = 'brevet-revision-v1';
    S.quiz    : mes quiz [ { id, titre, qs: [ { q, opts: [4 textes, vides si non utilisés], ok: n° de la bonne, ex: explication, lim: secondes ou 0 = temps de la partie } ] } ] ; S.kbest : records du quiz chrono
    S.ctrl    : mes contrôles [ { id, titre, mat, date, consignes, texte, dossiers: [ { n, d, fiche, cards, qs } ], fs: { ok, ko } } ] */
 function blank() { return { theme: 'light', option: '', ep: 'MATH', mat: 'maths', learned: {}, cards: {}, history: [], qdone: {}, answers: {}, exam: '', fstats: {}, tpdone: {}, layout: 'bas', zoom: '',
-  fhist: {}, ostats: {}, day: {}, ia: 'chatgpt', examRun: null, examHist: [], ctrl: [], exstats: {}, days: {}, memo: {}, reals: [], planDone: {}, kbest: {}, quiz: [], flashPlus: false, lastBackup: 0, study: StudyTools.blank() }; }
+  fhist: {}, ostats: {}, day: {}, ia: 'chatgpt', examRun: null, examHist: [], ctrl: [], exstats: {}, days: {}, memo: {}, reals: [], planDone: {}, kbest: {}, quiz: [], flashPlus: false, lastBackup: 0, plus: {}, study: StudyTools.blank() }; }
 var S = blank();
 var loadError = false;
 try { S = readState(JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) { loadError = true; }
@@ -252,8 +252,10 @@ function themeTag(id) {
   if (st.est) return '<span class="tag acc" title="Priorité de révision indicative, sans probabilité prédictive">' + esc(THEMES[id][0]) + ' · ' + st.niveau.toLowerCase() + '</span>';
   return '<span class="tag acc" title="Thème présent dans ' + st.n + ' sujet(s) d\'annales sur ' + st.total + '">' + esc(THEMES[id][0]) + ' · ' + st.n + '/' + st.total + '</span>';
 }
-function videoLink(n) {
-  return n.video ? '<a class="btn ghost small" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(n.video) + '">▶ Vidéos</a>' : '';
+function videoLink(n) {   // vidéos intégrées (data/videos.js) : page de la notion ; sinon recherche YouTube ciblée
+  var v = (window.VIDEOS || {})[n.id];
+  if (v && v.length) return '<a class="btn small" href="#videos/' + n.id + '">▶ Vidéo' + (v.length > 1 ? 's' : '') + ' du cours (' + v.length + ')</a>';
+  return n.video ? '<a class="btn ghost small" href="#videos/' + n.id + '">▶ Vidéos et schéma</a>' : '';
 }
 /* Note automatique : part des groupes de mots-clés retrouvés dans la réponse (0 à 1). */
 function autoScore(q, answer) {
@@ -2822,6 +2824,11 @@ setInterval(function () {
   if (o && oral && !oral.fini) { var ro = oral.t0 + oral.dur * 1000 - Date.now(); o.textContent = ro > 0 ? fmtTime(ro) : 'Temps écoulé'; o.classList.toggle('low', ro < 20000); }
 }, 1000);
 /* Version téléphone hors ligne : le « service worker » ne fonctionne que si l'application est servie par un site web (pas en ouvrant le fichier). */
+if (window.PlusTools) window.PlusTools.install({
+  V: V, ACT: ACT, NAV: NAV, ICO: ICO, ico: ico, $: $, esc: esc, norm: norm, shuffle: shuffle, pick: pick, pageHead: pageHead,
+  state: function () { return S; }, save: save, toast: toast, go: go, rerender: rerender, dayCount: dayCount,
+  notions: mesNotions, matLabel: matLabel, MATIERES: MATIERES, EPREUVES: EPREUVES, IMP: IMP, SCH: SCH, EXP: EXP, schemaHtml: schemaHtml, explication: explication
+});
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
 study = StudyTools.install({
   V: V, ACT: ACT, $: $, esc: esc, norm: norm, pageHead: pageHead,
