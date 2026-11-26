@@ -4,13 +4,15 @@
    par le droit d'auteur de leurs auteurs : seules de courtes citations nécessaires aux questions sont reprises ici.
    sujets    : { id, epreuve, option (= id de l'épreuve dans data/notions.js), annee, cas, zone, fichier, pages, docs { nom: page } }
    questions : { id, sujet, num, dossier, mission, page, contexte, texte, docs [], cites [] }
-   autres    : sujets 2026 des autres centres (même format), proposés en PDF pour s'entraîner, sans questions ni corrections. */
+   autres    : sujets 2026 des autres centres (même format), proposés en PDF pour s'entraîner, sans questions ni corrections.
+   Septembre 2026 : le ministère ne publie pas les sujets de remplacement ; ceux de maths viennent des transcriptions de l'APMEP (apmep.fr).
+   Le sujet de Métropole de septembre a ses questions et corrections dans l'application (corrections vérifiées avec le corrigé de l'APMEP). */
 (function () {
 var U = 'https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-';
 function q(sujet, num, page, dossier, texte, contexte, docs) {
   return { id: sujet + '#' + num, sujet: sujet, num: num, dossier: dossier, mission: '', page: page, contexte: contexte || '', texte: texte, docs: docs || [], cites: docs || [] };
 }
-var M = 'MATH_2026_Metropole', S = 'SCI_2026_Metropole', H = 'HG_2026_Metropole', F = 'FR_2026_Metropole', R = 'FR-REDAC_2026_Metropole';
+var MS = 'MATH_2026_Metropole_septembre', M = 'MATH_2026_Metropole', S = 'SCI_2026_Metropole', H = 'HG_2026_Metropole', F = 'FR_2026_Metropole', R = 'FR-REDAC_2026_Metropole';
 var A1 = 'Partie 1 — Automatismes (20 min, sans calculatrice)', P2 = 'Partie 2 — Raisonnement et résolution de problèmes';
 var PC = 'Physique-chimie — les flotteurs profileurs', SVT = 'SVT — épisodes méditerranéens et inondations';
 var GEO = 'Exercice 1 — Géographie : les espaces de faible densité et leurs atouts', HIS = 'Exercice 2 — Histoire : l\'Europe, un théâtre majeur des guerres totales (1914-1945)', EMC = 'EMC — Faire vivre la démocratie par l\'engagement';
@@ -22,9 +24,36 @@ window.ANNALES = {
   { id: S, epreuve: 'Sciences', option: 'SCI', annee: 2026, cas: 'Métropole et Antilles-Guyane (physique-chimie et SVT)', zone: 'Métropole', fichier: U + 'sciences-serie-generale-518603.pdf', pages: 8, docs: { 'Doc 1': 5, 'Doc 2A': 6, 'Doc 2B': 6, 'Doc 3': 8 } },
   { id: H, epreuve: 'Histoire-géographie et EMC', option: 'HG', annee: 2026, cas: 'Métropole', zone: 'Métropole', fichier: U + 'histoire-geographie-enseignement-moral-et-civique-serie-generale_2.pdf', pages: 7, docs: { 'Doc G1': 2, 'Doc G2': 3, 'Doc E1': 5, 'Doc E2': 6, 'Annexe': 7 } },
   { id: F, epreuve: 'Français', option: 'FR', annee: 2026, cas: 'Métropole — compréhension et grammaire (Blaise Cendrars)', zone: 'Métropole', fichier: U + 'francais-grammaire-et-competences-linguistiques-comprehension-et_3.pdf', pages: 5, docs: { 'Texte': 2, 'Image': 3 } },
-  { id: R, epreuve: 'Français', option: 'FR', annee: 2026, cas: 'Métropole — rédaction', zone: 'Métropole', fichier: U + 'francais-redaction-serie-generale-518405.pdf', pages: 2, docs: {} }
+  { id: R, epreuve: 'Français', option: 'FR', annee: 2026, cas: 'Métropole — rédaction', zone: 'Métropole', fichier: U + 'francais-redaction-serie-generale-518405.pdf', pages: 2, docs: {} },
+  { id: MS, epreuve: 'Mathématiques', option: 'MATH', annee: 2026, cas: 'Métropole, Antilles-Guyane — septembre (session de remplacement)', zone: 'Métropole', fichier: 'https://www.apmep.fr/IMG/pdf/DNB_generale_Sujet_2026-09-10_Metropole_FB.pdf', pages: 5, docs: {}, source: 'Transcription de l\'APMEP (le ministère ne publie pas les sujets de remplacement)' }
  ],
  questions: [
+  /* ───── Mathématiques — septembre 2026 (Métropole, Antilles-Guyane, 10 septembre) ───── */
+  q(MS, 'A1', 1, A1, 'Sur une droite graduée, l\'intervalle entre 4,6 et 4,7 est partagé en 10 graduations ; le point A est sur la 8e graduation après 4,6. Quelle est l\'abscisse du point A ?'),
+  q(MS, 'A2', 1, A1, 'Quelle expression est égale à 4x + 6x ? A. 10x² — B. 24x² — C. 10x — D. 24x'),
+  q(MS, 'A3', 1, A1, 'On tire au hasard une boule dans un sac ; la probabilité d\'obtenir une boule rouge est 0,4. Quelle est la probabilité de ne pas obtenir une boule rouge ?'),
+  q(MS, 'A4', 1, A1, 'Une voiture part à 7 h 10 min. Le trajet dure 53 min. À quelle heure arrive-t-elle ?'),
+  q(MS, 'A5', 1, A1, 'Le prix d\'un objet est de 150 €. Il augmente de 10 %. Quel est son nouveau prix ? A. 135 € — B. 150,10 € — C. 160 € — D. 165 €'),
+  q(MS, 'A6', 2, A1, 'Le graphique du sujet donne la taille d\'une personne en fonction de son âge. À partir de quel âge la taille de cette personne a-t-elle dépassé 140 cm ?', 'Lecture graphique : voir la page 2 du sujet.'),
+  q(MS, 'A7', 2, A1, 'Parmi les nombres suivants, lequel est divisible par 3 ? A. 307 — B. 954 — C. 1 201 — D. 22 003'),
+  q(MS, 'A8', 2, A1, 'Dans le triangle ABC, l\'angle en B mesure 47° et l\'angle en C mesure 53°. Quelle est la mesure de l\'angle BAC ? A. 80° — B. 90° — C. 100° — D. 110°'),
+  q(MS, 'A9', 2, A1, 'Quel est le résultat de 5/8 ÷ 8/9 ? A. 45/64 — B. 45/8 — C. 40/72 — D. 5/9'),
+  q(MS, '1.A1', 3, P2 + ' — Exercice 1 (Jeux olympiques d\'hiver)', 'Donner le nombre de médailles obtenues par la France en 2010.', 'Médailles de la France : 2002 : 11 ; 2006 : 9 ; 2010 : 11 ; 2014 : 15 ; 2018 : 15 ; 2022 : 14.'),
+  q(MS, '1.A2', 3, P2 + ' — Exercice 1 (Jeux olympiques d\'hiver)', 'Calculer la moyenne des médailles obtenues par la France lors de ces 6 jeux olympiques.', 'Médailles de la France : 11 ; 9 ; 11 ; 15 ; 15 ; 14.'),
+  q(MS, '1.A3', 3, P2 + ' — Exercice 1 (Jeux olympiques d\'hiver)', 'En 2002, la Norvège a obtenu 25 médailles, dont 13 médailles d\'or. Calculer le pourcentage de médailles d\'or par rapport au nombre total de ses médailles.'),
+  q(MS, '1.B1', 4, P2 + ' — Exercice 1 (téléphérique)', 'Montrer que la différence d\'altitude HB est égale à 545 m.', 'Téléphérique de A à B, AB = 1 600 m ; altitude de A : 1 814 m ; altitude de B : 2 359 m ; A et H à la même altitude, triangle ABH rectangle en H.'),
+  q(MS, '1.B2', 4, P2 + ' — Exercice 1 (téléphérique)', 'Pour respecter les normes de sécurité, l\'angle BAH doit être inférieur à 30°. Cette norme est-elle respectée ? Détailler la démarche.', 'AB = 1 600 m, HB = 545 m, triangle ABH rectangle en H.'),
+  q(MS, '1.B3', 4, P2 + ' — Exercice 1 (téléphérique)', 'La vitesse du téléphérique est égale à 5 m/s. Quelle est la durée du trajet entre A et B ? Donner le résultat en minutes et secondes.', 'AB = 1 600 m.'),
+  q(MS, '2.1', 4, P2 + ' — Exercice 2 (terrain et gazon)', 'Justifier que la longueur TM est égale à 9 m.', 'Terrain SMVU : STVU est un rectangle (UV = 27 m, SU = 12 m), S, T et M sont alignés, SM = 36 m, le triangle TMV est rectangle en T.'),
+  q(MS, '2.2', 4, P2 + ' — Exercice 2 (terrain et gazon)', 'Montrer que la longueur MV est égale à 15 m.', 'TM = 9 m, TV = 12 m, triangle TMV rectangle en T.'),
+  q(MS, '2.3', 4, P2 + ' — Exercice 2 (terrain et gazon)', 'On clôture le terrain SMVU avec du grillage en laissant une ouverture de 3 m pour le portail. Quelle longueur de grillage doit-on prévoir ?', 'SM = 36 m, MV = 15 m, UV = 27 m, SU = 12 m.'),
+  q(MS, '2.4', 4, P2 + ' — Exercice 2 (terrain et gazon)', 'Montrer que la surface de la partie STVU recouverte de gazon est égale à 324 m².'),
+  q(MS, '2.5', 5, P2 + ' — Exercice 2 (terrain et gazon)', 'Un rouleau de gazon déroulé est un rectangle de 4 m sur 2 m et coûte 86 €. On veut recouvrir le rectangle STVU (324 m²). Un budget de 3 500 € est-il suffisant ?'),
+  q(MS, '3.1', 5, P2 + ' — Exercice 3 (programmes de calcul)', 'On choisit 4 comme nombre de départ. a. Montrer qu\'on obtient 40 avec le programme A. b. Quel résultat obtient-on avec le programme B ?', 'Programme A : choisir un nombre, lui ajouter 3, calculer le carré de la somme, soustraire 9. Programme B : choisir un nombre, lui ajouter 6, multiplier le résultat par le nombre de départ.'),
+  q(MS, '3.2', 5, P2 + ' — Exercice 3 (programmes de calcul)', 'Dans un tableur, les nombres de départ sont en ligne 1 (à partir de B1) et le programme B en ligne 3. Quelle formule saisir en B3 pour l\'étirer vers la droite ?', 'Programme B : ajouter 6 au nombre de départ, puis multiplier par le nombre de départ.'),
+  q(MS, '3.3', 5, P2 + ' — Exercice 3 (programmes de calcul)', 'f est la fonction qui à x associe le résultat du programme B (sa courbe est donnée). a. Déterminer graphiquement l\'image de −3 par f. b. Déterminer graphiquement les antécédents de −5 par f.', 'f(x) = (x + 6) × x.'),
+  q(MS, '3.4', 5, P2 + ' — Exercice 3 (programmes de calcul)', 'Déterminer par le calcul tous les nombres permettant d\'obtenir 0 par le programme B.'),
+  q(MS, '3.5', 5, P2 + ' — Exercice 3 (programmes de calcul)', 'a. Démontrer que (x + 3)(x + 3) = x² + 6x + 9. b. Montrer que les deux programmes donnent le même résultat quel que soit le nombre x choisi au départ.'),
   /* ───── Mathématiques ───── */
   q(M, 'A1', 2, A1, 'Donner une écriture du nombre 0,75 sous la forme d\'une fraction.'),
   q(M, 'A2', 2, A1, 'Calculer la somme −4,7 + 3,5.'),
@@ -101,6 +130,9 @@ window.ANNALES = {
   ['FR', 'Étranger (groupe 1)', 'Rédaction', U + 'francais-redaction-serie-generale-518129.pdf'],
   ['FR', 'Métropole', 'Texte de la dictée', U + 'francais-dictee-serie-generale-518393.pdf'],
   ['MATH', 'Amérique du Nord', 'Sujet complet', U + 'mathematiques-serie-generale-516986.pdf'],
+  ['MATH', 'Métropole, Antilles-Guyane — septembre', 'Corrigé (APMEP)', 'https://www.apmep.fr/IMG/pdf/DNB_corrige_metropole_antilles_guyane_10-09-2026_FB.pdf'],
+  ['MATH', 'Polynésie — septembre', 'Sujet complet (transcription APMEP)', 'https://www.apmep.fr/IMG/pdf/DNB_generale_Sujet_2026-09-07_polynesie-FB.pdf'],
+  ['MATH', 'Polynésie — septembre', 'Corrigé (APMEP)', 'https://www.apmep.fr/IMG/pdf/DNB_corrige_polynesie_07-09-2026_FB.pdf'],
   ['MATH', 'Antilles-Guyane', 'Sujet complet', U + 'mathematiques-serie-generale-518657.pdf'],
   ['MATH', 'Asie', 'Sujet complet', U + 'mathematiques-serie-generale-517553.pdf'],
   ['MATH', 'Étranger (groupe 1)', 'Sujet complet', U + 'mathematiques-serie-generale-518132.pdf'],

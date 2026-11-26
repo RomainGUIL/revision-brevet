@@ -4,6 +4,34 @@
    Réponses de maths et de sciences vérifiées par le calcul et sur les figures du sujet. */
 window.CORRECTIONS = {
 
+"MATH_2026_Metropole_septembre": {
+"A1": ["m-auto", "4,68|4.68", "Entre 4,6 et 4,7, l'écart de 0,1 est partagé en 10 graduations : une graduation vaut 0,01. A est 8 graduations après 4,6 : 4,6 + 0,08 = 4,68."],
+"A2": ["m-auto m-calcul", "c|10x", "Réponse C : 4x + 6x = (4 + 6)x = 10x. On additionne des « x », on ne les multiplie pas."],
+"A3": ["m-auto m-proba", "0,6|0.6|3/5|60", "« Ne pas obtenir une boule rouge » est l'événement contraire : 1 − 0,4 = 0,6."],
+"A4": ["m-auto", "8 h 03|8h03|8 h 3|8h3", "7 h 10 min + 53 min = 7 h 63 min = 8 h 03 min (60 min = 1 h)."],
+"A5": ["m-auto m-pourcent", "d|165", "Réponse D : augmenter de 10 %, c'est multiplier par 1,1 : 150 × 1,1 = 165 €."],
+"A6": ["m-auto m-fonct", "10", "La droite horizontale d'ordonnée 140 coupe la courbe au point d'abscisse 10 : la taille dépasse 140 cm à partir de 10 ans."],
+"A7": ["m-auto m-arith", "b|954", "Réponse B : 9 + 5 + 4 = 18, divisible par 3, donc 954 est divisible par 3 (954 = 3 × 318)."],
+"A8": ["m-auto", "a|80", "Réponse A : la somme des angles d'un triangle vaut 180° : 180 − 47 − 53 = 80°."],
+"A9": ["m-auto m-calcul", "a|45/64", "Réponse A : diviser par 8/9, c'est multiplier par 9/8 : 5/8 × 9/8 = 45/64."],
+"1.A1": ["m-stat", "11", "Lecture du tableau : 11 médailles pour la France en 2010."],
+"1.A2": ["m-stat", "75;12,5|12.5", "(11 + 9 + 11 + 15 + 15 + 14) ÷ 6 = 75 ÷ 6 = 12,5 médailles en moyenne."],
+"1.A3": ["m-pourcent", "13;25;52", "13 ÷ 25 = 0,52 = 52/100 : 52 % des médailles de la Norvège en 2002 étaient en or."],
+"1.B1": ["m-calcul", "2 359|2359;1 814|1814;545", "H est à la même altitude que A (1 814 m), donc HB = 2 359 − 1 814 = 545 m."],
+"1.B2": ["m-trigo", "sinus|sin;545;1 600|1600;19,9|19.9|20;respectee|inferieur", "Le triangle ABH est rectangle en H. sin(BAH) = HB / AB = 545 / 1 600, donc BAH ≈ 19,9° (calculatrice en degrés). 19,9° < 30° : la norme est respectée."],
+"1.B3": ["m-calcul", "320;5 min 20|5min20|5 min 20 s", "t = d ÷ v = 1 600 ÷ 5 = 320 s ; 320 = 5 × 60 + 20, donc 5 min 20 s."],
+"2.1": ["m-calcul", "27;36;9", "STVU est un rectangle, donc ST = UV = 27 m. S, T et M sont alignés : TM = SM − ST = 36 − 27 = 9 m."],
+"2.2": ["m-pyth", "pythagore;81;144;225;15", "TV = SU = 12 m. Dans le triangle TMV rectangle en T, d'après le théorème de Pythagore : MV² = TM² + TV² = 81 + 144 = 225, donc MV = √225 = 15 m."],
+"2.3": ["m-espace m-calcul", "90;87", "Périmètre : 36 + 15 + 27 + 12 = 90 m. Sans l'ouverture du portail : 90 − 3 = 87 m de grillage."],
+"2.4": ["m-espace", "27;12;324", "Aire du rectangle STVU : 27 × 12 = 324 m²."],
+"2.5": ["m-espace m-calcul", "8;40,5|40.5;41;3 526|3526;pas suffisant|insuffisant|non", "Un rouleau couvre 4 × 2 = 8 m². 324 ÷ 8 = 40,5, il faut donc acheter 41 rouleaux. 41 × 86 = 3 526 € > 3 500 € : le budget n'est pas suffisant."],
+"3.1": ["m-algo m-calcul", "49;40", "a. 4 + 3 = 7 ; 7² = 49 ; 49 − 9 = 40. b. 4 + 6 = 10 ; 10 × 4 = 40 : le programme B donne aussi 40."],
+"3.2": ["m-algo", "=(b1+6)*b1|=b1*(b1+6)|=(B1+6)*B1", "En B3 : =(B1+6)*B1 (ou =B1*(B1+6)). Les adresses B1 deviennent C1, D1… quand on étire vers la droite."],
+"3.3": ["m-fonct", "-9|−9;-5|−5;-1|−1", "a. L'image de −3 est −9 (vérification : (−3 + 6) × (−3) = −9). b. Les antécédents de −5 sont −5 et −1 (points de la courbe d'ordonnée −5)."],
+"3.4": ["m-calcul", "x(x+6)|x(x + 6)|produit nul;0;-6|−6", "Le programme B donne x(x + 6). Un produit est nul si l'un de ses facteurs est nul : x = 0 ou x + 6 = 0, donc x = 0 ou x = −6."],
+"3.5": ["m-calcul", "x²+6x+9|x2+6x+9|x² + 6x + 9;x²+6x|x2+6x|x² + 6x", "a. (x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. b. Programme A : (x + 3)² − 9 = x² + 6x + 9 − 9 = x² + 6x. Programme B : (x + 6) × x = x² + 6x. Les deux programmes donnent toujours le même résultat."]
+},
+
 "MATH_2026_Metropole": {
 "A1": ["m-auto", "3/4|trois quarts", "0,75 = 75/100 = 3/4."],
 "A2": ["m-auto", "-1,2|−1,2|-1.2", "Signes différents : 4,7 − 3,5 = 1,2, on garde le signe du nombre le plus éloigné de zéro : −4,7 + 3,5 = −1,2."],
