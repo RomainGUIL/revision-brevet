@@ -42,3 +42,8 @@ window.REPERES = [
   [2004.3, '2004', 'Élargissement de l\'UE à 25 pays (pays de l\'Est)', 'Depuis 1944', 2],
   [2020.1, '2020', 'Sortie du Royaume-Uni de l\'UE (Brexit) : 27 membres', 'Depuis 1944', 2]
 ];
+
+/* Flashcards des dates : les repères indispensables rejoignent les flashcards et la bibliothèque (Histoire › Dates clés). */
+(window.REPERES || []).filter(function (r) { return r[4] === 3; }).forEach(function (r) {
+  window.NOTIONS.push(['date-' + String(r[0]).replace('.', '-'), 'histoire', 'Dates clés', 3, r[2], 'Quelle est la date de cet événement : ' + r[2] + ' ?', r[1] + ' : ' + r[2] + '.', '', '']);
+});

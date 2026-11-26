@@ -1636,9 +1636,12 @@ function khSources() {
     if (matsOf(e).length && flashNotions().filter(function (n) { return MATIERES[n.mat][2] === e && window.QCM && QCM[n.id]; }).length >= 4) eps.push([e, EP_COURT[e]]);
     KH_OPTS.forEach(function (o) { if (khOptPool(e + '-' + o).length >= 4) eps.push([e + '-' + o, EP_COURT[e] + ' · ' + o]); });   // quiz propres à une option (SISR ou SLAM)
   });
-  return (S.quiz || []).filter(function (z) { return z.qs.some(quizPlayable); }).map(function (z) { return ['quiz/' + z.id, 'Quiz : ' + (z.titre || 'sans titre')]; }).concat(eps, [['sigles', 'Lexique']], (S.ctrl || []).filter(function (c) { return ctrlCards(c).length >= 4; }).map(function (c) { return ['ctrl/' + c.id, 'Contrôle : ' + c.titre]; }));
+  return (S.quiz || []).filter(function (z) { return z.qs.some(quizPlayable); }).map(function (z) { return ['quiz/' + z.id, 'Quiz : ' + (z.titre || 'sans titre')]; }).concat(eps, [['sigles', 'Lexique']], (S.ctrl || []).filter(function (c) { return ctrlCards(c).length >= 4; }).map(function (c) { return ['ctrl/' + c.id, 'Contrôle : ' + c.titre]; }),
+    Object.keys(window.KH_EXTRA || {}).map(function (k) { return [k, window.KH_EXTRA[k][0]]; }));
 }
 function khItems(k) {
+  var X = window.KH_EXTRA || {};   // sources ajoutées par js/jeux.js (automatismes, dates, homophones, villes…) : solo et partie à plusieurs
+  if (Object.prototype.hasOwnProperty.call(X, k)) return X[k][1]().map(function (it) { it.auto = tempsAuto(it); return it; });
   if (k.indexOf('quiz/') === 0) { var z = quizById(k.slice(5)); return z ? quizItems(z) : []; }
   if (k.indexOf('ctrl/') !== 0) return qcmBuild(k).items;
   var c = ctrlById(k.slice(5)), pool = c ? ctrlCards(c) : [];
@@ -2824,11 +2827,15 @@ setInterval(function () {
   if (o && oral && !oral.fini) { var ro = oral.t0 + oral.dur * 1000 - Date.now(); o.textContent = ro > 0 ? fmtTime(ro) : 'Temps écoulé'; o.classList.toggle('low', ro < 20000); }
 }, 1000);
 /* Version téléphone hors ligne : le « service worker » ne fonctionne que si l'application est servie par un site web (pas en ouvrant le fichier). */
-if (window.PlusTools) window.PlusTools.install({
+/* Pages ajoutées (js/plus.js, js/jeux.js, js/ateliers.js) : elles reçoivent les outils de l'application avant le premier affichage. */
+var PLUS_E = {
   V: V, ACT: ACT, NAV: NAV, ICO: ICO, ico: ico, $: $, esc: esc, norm: norm, shuffle: shuffle, pick: pick, pageHead: pageHead,
   state: function () { return S; }, save: save, toast: toast, go: go, rerender: rerender, dayCount: dayCount,
-  notions: mesNotions, matLabel: matLabel, MATIERES: MATIERES, EPREUVES: EPREUVES, IMP: IMP, SCH: SCH, EXP: EXP, schemaHtml: schemaHtml, explication: explication
-});
+  notions: mesNotions, allNotions: function () { return NOT; }, matLabel: matLabel, MATIERES: MATIERES, EPREUVES: EPREUVES, IMP: IMP, SCH: SCH, EXP: EXP, schemaHtml: schemaHtml, explication: explication,
+  iaBtn: iaBtn, IA_INTRO: IA_INTRO, serie: serie, dkey: dkey, daysUntil: daysUntil, sur20: sur20, curRoute: function () { return curRoute; }
+};
+if (window.PlusTools) window.PlusTools.install(PLUS_E);
+(window.PlusModules || []).forEach(function (m) { m(PLUS_E); });
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
 study = StudyTools.install({
   V: V, ACT: ACT, $: $, esc: esc, norm: norm, pageHead: pageHead,

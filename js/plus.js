@@ -118,6 +118,16 @@ function install(E) {
     }
     return ops.reverse();
   }
+  function opsHtml(ops) {   // texte corrigé : barré = ce qui a été écrit, surligné = la bonne forme
+    return ops.map(function (o) {
+      var tk = o[1] || o[2], sp = /^[.,)»]$/.test(tk) ? '' : ' ', h;   // pas d'espace avant le point et la virgule
+      if (o[0] === 'ok') h = esc(o[1]);
+      else if (o[0] === 'sub') h = '<del title="Tu as écrit">' + esc(o[2]) + '</del><ins title="Correction">' + esc(o[1]) + '</ins>';
+      else if (o[0] === 'del') h = '<ins title="Oublié">' + esc(o[1]) + '</ins>';
+      else h = '<del title="En trop">' + esc(o[2]) + '</del>';
+      return sp + h;
+    }).join('');
+  }
   function estPonct(t) { return /^[.,;:!?«»]$/.test(t); }
   V.dictee = function (id) {
     var p = P();
@@ -138,14 +148,7 @@ function install(E) {
     if (dic.res) {
       var R = dic.res;
       corps = '<div class="verdict ' + (R.note >= 8 ? 'good' : R.note >= 5 ? 'mid' : 'bad') + '"><b>' + String(R.note).replace('.', ',') + ' / 10</b> — ' + R.mots + ' erreur' + (R.mots > 1 ? 's' : '') + ' de mots, ' + R.ponct + ' de ponctuation. <span class="small">(barème indicatif : −0,5 par mot, −0,25 par signe de ponctuation)</span></div>' +
-        '<div class="card"><h4>Correction mot à mot</h4><p class="dcorr">' + R.ops.map(function (o) {
-          var tk = o[1] || o[2], sp = /^[.,)»]$/.test(tk) ? '' : ' ', h;   // pas d'espace avant le point et la virgule
-          if (o[0] === 'ok') h = esc(o[1]);
-          else if (o[0] === 'sub') h = '<del title="Tu as écrit">' + esc(o[2]) + '</del><ins title="Correction">' + esc(o[1]) + '</ins>';
-          else if (o[0] === 'del') h = '<ins title="Oublié">' + esc(o[1]) + '</ins>';
-          else h = '<del title="En trop">' + esc(o[2]) + '</del>';
-          return sp + h;
-        }).join('') + '</p><p class="small muted"><del>barré</del> = ce que tu as écrit ; <ins>surligné</ins> = la bonne orthographe.</p></div>' +
+        '<div class="card"><h4>Correction mot à mot</h4><p class="dcorr">' + opsHtml(R.ops) + '</p><p class="small muted"><del>barré</del> = ce que tu as écrit ; <ins>surligné</ins> = la bonne orthographe.</p></div>' +
         (R.liste.length ? '<div class="card"><h4>Tes erreurs à retenir</h4><ul class="small">' + R.liste.slice(0, 15).map(function (x) { return '<li><b>' + esc(x[1]) + '</b>' + (x[0] ? ' (tu as écrit « ' + esc(x[0]) + ' »)' : ' (oublié)') + '</li>'; }).join('') + '</ul></div>' : '') +
         '<div class="row"><button class="btn" data-a="dreset">Recommencer cette dictée</button><a class="btn ghost" href="#dictee">Autres dictées</a><a class="btn ghost" href="#francais">Exercices d\'homophones et d\'accords</a></div>';
     } else {
@@ -173,7 +176,7 @@ function install(E) {
     var note = Math.max(0, Math.round((10 - mots * 0.5 - ponct * 0.25) * 4) / 4);
     dic.res = { ops: ops, mots: mots, ponct: ponct, note: note, liste: liste }; dic.etape = 3;
     var p = P(); if (p.dict[dic.id] == null || note > p.dict[dic.id]) p.dict[dic.id] = note;
-    E.dayCount('q'); E.save(); E.rerender();
+    E.dayCount('q'); if (window.PlusJeu) window.PlusJeu.quest('dict'); E.save(); E.rerender();
   };
 
   /* ───── 3) Exercices de français : conjugaison, homophones, accords du participe passé ───── */
@@ -248,7 +251,7 @@ function install(E) {
     var t = { ps: ' — Passé simple : 1er groupe en -ai, -as, -a, -âmes, -âtes, -èrent ; 2e groupe en -is, -is, -it…', imp: ' — Imparfait : radical du « nous » au présent + -ais, -ais, -ait, -ions, -iez, -aient.', fut: ' — Futur : infinitif (ou radical irrégulier) + -ai, -as, -a, -ons, -ez, -ont.', cond: ' — Conditionnel : radical du futur + terminaisons de l\'imparfait (-ais, -ais, -ait…).', subj: ' — Subjonctif : « que » + radical du « ils » au présent + -e, -es, -e, -ions, -iez, -ent (sauf irréguliers).', pc: q.v.aux === 'être' ? ' — Avec l\'auxiliaire être, le participe s\'accorde avec le sujet.' : ' — Avec avoir, le participe ne s\'accorde pas avec le sujet.', pres: '' }[q.t];
     return '<span class="small">' + esc(t || '') + '</span>';
   }
-  function frScore(ok) { var st = P().fr, k = frx.type; st[k] = st[k] || { n: 0, ok: 0 }; st[k].n++; if (ok) st[k].ok++; E.dayCount('q'); E.save(); }
+  function frScore(ok) { var st = P().fr, k = frx.type; st[k] = st[k] || { n: 0, ok: 0 }; st[k].n++; if (ok) st[k].ok++; E.dayCount('q'); if (ok && window.PlusJeu) window.PlusJeu.quest('fr'); E.save(); }
   ACT.frtype = function (el) { V.francais.f.type = el.dataset.v; frx = null; E.rerender(); };
   ACT.frnext = function () { frx = nouvelleQ(V.francais.f.type); E.rerender(); var i = $('#frrep'); if (i) i.focus(); };
   ACT.frcheck = function () {
@@ -306,7 +309,7 @@ function install(E) {
     E.rerender(); var c = document.querySelector('.frq'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   ACT.fzstop = function () { frz = null; E.rerender(); };
-  function fzFin() { if (frz.i >= frz.items.length) { var b = P().frise; if (b[frz.mode] == null || frz.ok > b[frz.mode]) b[frz.mode] = frz.ok; E.save(); } }
+  function fzFin() { if (frz.i >= frz.items.length) { var b = P().frise; if (b[frz.mode] == null || frz.ok > b[frz.mode]) b[frz.mode] = frz.ok; if (window.PlusJeu) window.PlusJeu.quest('frise'); E.save(); } }
   ACT.fzrep = function (el) { var q = frz.items[frz.i]; frz.rep = +el.dataset.v; if (q.opts[frz.rep] === q.r[1]) frz.ok++; E.dayCount('q'); E.rerender(); };
   ACT.fznext = function () { frz.i++; frz.rep = null; fzFin(); E.rerender(); };
   ACT.fzclic = function (el) { var o = frz.items[frz.i]; o.clic.push(+el.dataset.v); if (o.clic.length === o.ev.length) { o.fait = true; o.juste = o.clic.every(function (k, i) { return o.sol[i] === k; }); if (o.juste) frz.ok++; E.dayCount('q'); } E.rerender(); };
@@ -399,6 +402,7 @@ function install(E) {
   });
   window.addEventListener('hashchange', function () { if (window.speechSynthesis && !/^#dictee\//.test(location.hash)) speechSynthesis.cancel(); });
   if (window.speechSynthesis) speechSynthesis.getVoices();   // charge la liste des voix (Chrome la remplit en différé)
+  window.PlusFR = { conj: conj, verbes: verbes, pron: pron, TEMPS: TEMPS, tokens: tokens, aligner: aligner, opsHtml: opsHtml };
   return { conj: conj, verbes: verbes, tokens: tokens, aligner: aligner, calcSimu: calcSimu };
 }
 window.PlusTools = { install: install };
