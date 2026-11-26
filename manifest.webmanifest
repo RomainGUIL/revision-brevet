@@ -1,0 +1,15 @@
+{
+  "name": "Révision Brevet",
+  "short_name": "Brevet",
+  "description": "Révisions du brevet des collèges : sujets 2026 corrigés, flashcards, quiz, oral, exercices de maths.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1d4ed8",
+  "lang": "fr",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
