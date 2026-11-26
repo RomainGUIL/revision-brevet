@@ -1434,14 +1434,14 @@ V.fiches = function () {
   var mats = Object.keys(MATIERES).filter(matOK), m = V.fiches.m = mats.indexOf(V.fiches.m) >= 0 ? V.fiches.m : mats[0];
   var ln = NOT.filter(function (n) { return n.mat === m; }).sort(function (a, b) { return b.imp - a.imp; }), cats = {};
   ln.forEach(function (n) { (cats[n.cat] = cats[n.cat] || []).push(n); });
-  return '<div class="noprint">' + pageHead('Fiches à imprimer', 'Une fiche par matière : les notions de la plus importante à la moins importante, avec le piège à éviter. Imprime-la ou enregistre-la en PDF.') +
+  return '<div class="noprint">' + pageHead('Fiches à imprimer', 'Une fiche par matière : les notions de la plus importante à la moins importante, avec un exemple, le piège à éviter et les schémas. Imprime-la ou enregistre-la en PDF.') +
     '<div class="chips">' + mats.map(function (x) { return '<button class="chip' + (x === m ? ' on' : '') + '" data-a="fichem" data-v="' + x + '">' + esc(MATIERES[x][0].replace(/^E\d · /, '')) + '</button>'; }).join('') + '</div>' +
-    '<div class="row" style="margin:.4rem 0 1.2rem"><button class="btn" data-a="print">Imprimer ou enregistrer en PDF</button><span class="small muted">' + ln.length + ' notions</span></div></div>' +
+    '<div class="row" style="margin:.4rem 0 1.2rem"><button class="btn" data-a="print">Imprimer ou enregistrer en PDF</button><label class="chk small"><input type="checkbox" id="ficheSch"' + (V.fiches.sch !== false ? ' checked' : '') + '> Avec les schémas</label><span class="small muted">' + ln.length + ' notions</span></div></div>' +
     '<article class="fiche-print"><header><h2>' + esc(MATIERES[m][0]) + '</h2><p class="small muted">' + esc(MATIERES[m][1]) + '</p></header>' +
     Object.keys(cats).map(function (c) {
       return '<section><h3>' + esc(c) + '</h3>' + cats[c].map(function (n) {
         var ex = EXP[n.id];
-        return '<div class="fn"><div class="fnh"><b>' + esc(n.titre) + '</b><span class="tag i' + n.imp + '">' + IMP[n.imp] + '</span></div><p>' + esc(n.a) + '</p>' + (ex ? '<p class="fnp"><b>Piège :</b> ' + esc(ex[2]) + '</p>' : '') + ((S.memo || {})[n.id] ? '<p class="fnm"><b>Ma note :</b> ' + esc(S.memo[n.id]) + '</p>' : '') + schemaHtml(n.id) + '</div>';
+        return '<div class="fn"><div class="fnh"><b>' + esc(n.titre) + '</b><span class="tag i' + n.imp + '">' + IMP[n.imp] + '</span></div><p>' + esc(n.a) + '</p>' + (ex && ex[1] ? '<p class="fnp"><b>Exemple :</b> ' + esc(ex[1]) + '</p>' : '') + (ex ? '<p class="fnp"><b>Piège :</b> ' + esc(ex[2]) + '</p>' : '') + (V.fiches.sch !== false && SCH[n.id] ? schemaHtml(n.id) : '') + ((S.memo || {})[n.id] ? '<p class="fnm"><b>Ma note :</b> ' + esc(S.memo[n.id]) + '</p>' : '') + '</div>';
       }).join('') + '</section>';
     }).join('') + '<footer class="small muted">Révision Brevet — fiche générée le ' + new Date().toLocaleDateString('fr-FR') + '</footer></article>';
 };

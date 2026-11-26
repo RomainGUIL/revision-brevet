@@ -3,6 +3,8 @@
    VIDEOS : id de la notion -> [ [identifiant YouTube, titre, auteur, début en secondes (0 = depuis le début)], … ]
             Liens relevés dans les fiches de cours de 3e d'Yvan Monka (maths-et-tiques.fr : « Tout le cours en vidéo » et une vidéo courte par méthode) ;
             titres vérifiés auprès de YouTube le 26 novembre 2026. Le cours complet est placé en premier, puis les vidéos de méthode.
+            Autres matières : vidéos choisies une à une sur des chaînes éducatives (Les Bons Profs, Lumni/Lelivrescolai, SchoolMouv, Paul Olivier…),
+            titre et chaîne vérifiés auprès de YouTube ; seules les vidéos dont l'auteur autorise l'intégration sont gardées.
    VIDEO_CHAINES : matière -> chaînes conseillées pour la recherche (quand aucune vidéo n'est encore listée pour une notion).
    Chaque élève peut ajouter ses propres « passages » (un moment précis de la vidéo + une note) : ils sont enregistrés dans sa progression. */
 window.VIDEOS = {
@@ -170,6 +172,270 @@ window.VIDEOS = {
   ],
   "m-conversions": [
     ["nnXfRWe4WDE", "Convertir les unités de volume - Sixième - Cinquième", "Yvan Monka", 0]
+  ],
+  "fr-repondre": [
+    ["AoWXLAhlLDE", "Brevet : répondre à des questions sur un texte - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["S6wW_aE2pQY", "Réussir les questions d'interprétation ! Brevet de Français 2026 avec Hatier et La Boîte à Bac", "La Boîte à Bac", 0]
+  ],
+  "fr-citer": [
+    ["AoWXLAhlLDE", "Brevet : répondre à des questions sur un texte - Français - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-narrateur": [
+    ["oSf3lspNncE", "Auteur, narrateur, personnages - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["EZmasa4wqhs", "Le point de vue : omniscient, externe ou interne ? - Français Première - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-procedes": [
+    ["sI5n9qUIR4s", "Comparaisons et métaphores - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["13nS9zxW4oA", "Les figures de style - Français - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-registres": [
+    ["sI4KGTea4pQ", "Genres et registres - Francais 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-image": [
+    ["rdmuCOHo9gM", "Analyser une photo (brevet) - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["URY26jciHEE", "Étude de l'image : sa fonction argumentative - Français 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["N3bCmgnJuLs", "Réussir à confronter le texte et l'image ! Brevet de Français 2026 avec Hatier et La Boîte à Bac", "La Boîte à Bac", 0]
+  ],
+  "fr-cadrage": [
+    ["H0FhD0VEcCE", "\"Plongée - Contre Plongée\" par Orange / Les Leçons de Cinéma", "ATELIER VIDÉO COUTEAUX", 0]
+  ],
+  "fr-imagination": [
+    ["EtPQEor0W-E", "Brevet : méthodologie du sujet d'invention - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["nL8B89hjn-8", "Expression écrite : l'écrit narratif (sujet d'imagination) - Français 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["8Twey9AG1XA", "Réussir le sujet d'imagination en 6 étapes ! Brevet de Français 2026 avec Hatier et La Boîte à Bac", "La Boîte à Bac", 0]
+  ],
+  "fr-reflexion": [
+    ["EjRyJCk9Vks", "Brevet : méthodologie du sujet de réflexion - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["LHTfFSUVviE", "Méthodologie du sujet d'argumentation - Français - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["nGrUYe5-fEc", "Expression écrite : l'argumentation - Construire un paragraphe - Français 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-connecteurs": [
+    ["ERO6AOUcK_U", "CONNECTEURS LOGIQUES : pour être CONNECTÉ à son CORRECTEUR !", "Le français c'est clair", 0]
+  ],
+  "fr-dialogue": [
+    ["ClBWmmhanpw", "Présenter un dialogue : la ponctuation", "Mes cours de français", 0]
+  ],
+  "fr-classes": [
+    ["npDXLK_LZcE", "Les classes de mot - Français - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-fonctions": [
+    ["G5rMwKbEPIU", "Sujet et attribut du sujet - Français - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["IP98v7BcZGQ", "Les Fonctions : comment les identifier ?", "Un Cours de 5 Minutes", 0]
+  ],
+  "fr-temps": [
+    ["wtcdNq0Vf1Q", "Les valeurs du présent, du passé simple, de l'imparfait et du futur", "SchoolMouv", 0],
+    ["HlmkAlJ_5nI", "LES VALEURS DE L'IMPARFAIT ET DU PASSÉ SIMPLE.", "La Classe de Fleur", 0]
+  ],
+  "fr-modes": [
+    ["oOi3v8MofXY", "Valeur des modes : subjonctif, conditionnel - Français - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["k-h8BB9cqgw", "Le subjonctif - Français 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["FyK5RGJq_Jc", "Le conditionnel - Français 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-formation": [
+    ["t2C9rv7En0w", "La formation et l'origine des mots - Français - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-propositions": [
+    ["bnHoA9jDF30", "Les propositions - Français - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["PqUeNv37AhE", "Propositions subordonnées circonstancielles - Français 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-reecriture": [
+    ["OSz8I3QuXs0", "Brevet : méthodologie de la réécriture - Français - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-accords-pp": [
+    ["PYLSUSeEND0", "L'accord du participe passé : être et avoir - Français 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["1InMhOJd74g", "L'accord du participe passé : cas particuliers - Français 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-homophones": [
+    ["f5o8FE2Diws", "Cours de français sur les homophones grammaticaux a/à et on/ont", "digiSchool Orientation", 0],
+    ["zoFrfXL3juY", "Truc de pro — Les homophones « c’est/ces/s’est/ses » | Français | Alloprof", "Alloprof", 0],
+    ["vcsDjChFTEY", "Brevet : méthodologie de la dictée - Français - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "fr-accords-verbe": [
+    ["rTXQA4PXMZs", "Les accords sujet / verbe - Français - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "m-vitesse": [
+    ["1t6fCpwVT6o", "Effectuer des calculs de vitesse - Quatrième", "Yvan Monka", 0],
+    ["VaWXu2Dmrbo", "Calculer : vitesse, distance, temps 🎯 Exercice Brevet | 3e | Physique Chimie", "Paul Olivier", 0]
+  ],
+  "m-angles": [
+    ["OHGq5bqx11A", "LE COURS : Angles alternes-internes et correspondants - Cinquième", "Yvan Monka", 0],
+    ["v7XmtQhOP9I", "Utiliser les angles alternes-internes - Cinquième", "Yvan Monka", 0]
+  ],
+  "m-tableur": [
+    ["o5J1_Rf8D7I", "Utiliser le tableur en statistiques - Quatrième", "Yvan Monka", 0],
+    ["DOCZuKZPVm0", "Programme de calcul et TABLEUR - 3eme - Brevet", "Yves Le Coadou - Objectif Maths", 0]
+  ],
+  "m-scratch": [
+    ["7zL-41sUGnM", "SCRATCH au BREVET", "Yvan Monka", 0],
+    ["nBTXFN5J0-w", "Prépare ton BREVET : Equations - Scratch", "Yvan Monka", 0]
+  ],
+  "h-1gm": [
+    ["Ldd8Kkw5rSo", "La Première Guerre mondiale - Partie 1 - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["D_sgQZbEnxE", "La Première Guerre mondiale - Partie 2 - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["5igVAMAGs70", "Civils & militaires dans la Première Guerre mondiale - Histoire-géo - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-totalitarismes": [
+    ["nKnr9Xm96SA", "Les révolutions russes - Partie 1 - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["ECcDacSK_4k", "Les caractéristiques du regime nazi - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["q4CJRflxg2g", "3° - Si on révisait ? Les régimes totalitaires", "La Classe d'Histoire", 0]
+  ],
+  "h-2gm": [
+    ["GAEvuUlwgX0", "La Seconde Guerre mondiale - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["oawamfnkt5c", "La Seconde Guerre mondiale - Chronologie - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["Z2-kAvbOqDw", "Seconde Guerre mondiale : guerre d'anéantissement - Histoire-Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-vichy": [
+    ["CPJCFjHkYgI", "La défaite de 1940 et le regime Vichy - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["V2zMVSKjntM", "France défaite et occupée : Vichy, collaboration, résistance - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-front-pop": [
+    ["oBWzkpCgSlI", "Cours d'histoire de troisième, leçon 35 : Le Front populaire", "Pierre de Laubier", 0]
+  ],
+  "h-guerre-froide": [
+    ["r1pFe2Yg8Hc", "La Guerre froide - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["gvY6nL_wnag", "La Guerre froide - L'exemple de l'Allemagne et de Berlin - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["SZdncx-ghxM", "Un monde bipolaire au temps de la Guerre froide - Histoire-Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-decolonisation": [
+    ["GpELbnb-7Zk", "Revendications et indépendance des colonies - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["OpLItaRv2nE", "Indépendances et construction de nouveaux États - Histoire-Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-europe": [
+    ["T9_PmSPOQJM", "La construction européenne - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["XvsiP7qN10w", "Affirmation et mise en œuvre du projet européen - Histoire-Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-ve-republique": [
+    ["Wq09qVsJ6SE", "Les années de Gaulle - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["qX9MYS74AG0", "La Ve Republique (république gaullienne, alternance, cohabitation) - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["geYIX-7lgbE", "Femmes et hommes des années 1950-1980 : enjeux sociaux, culturels - Histoire - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "h-developpement": [
+    ["bNAhL2TvU8A", "Comment faire un développement construit ?", "digiSchool Collège", 0],
+    ["NhZK2svY63A", "Développement construit en 3e : LA méthode pour réussir ! 📝", "Histoire d’une prof 🌍 ", 0]
+  ],
+  "g-aires-urbaines": [
+    ["E4Q-M9giLzI", "Les aires urbaines - Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "g-faible-densite": [
+    ["3PbSqZeZo5M", "Les espaces de faible densité - Histoire-Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["Rsd9Cp0jsLw", "Les espaces de faible densité et leurs atouts (Géographie 3e)", "Éditions Lelivrescolaire.fr", 0]
+  ],
+  "g-productifs": [
+    ["qujPHkibYfI", "Les espaces productifs (Géographie 3e)", "Éditions Lelivrescolaire.fr", 0],
+    ["lZlXrvz_yqE", "Les espaces productifs français et leurs évolutions - Géographie - Troisième", "Salle104", 0]
+  ],
+  "g-amenagement": [
+    ["BYL0IGOKtCg", "Aménager le territoire français - Histoire-géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "g-outremer": [
+    ["JKHrk015Lr4", "Les territoires ultra-marins français - Histoire-Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "g-ue": [
+    ["CJWEyVC2hwA", "L'Union européenne, une union d'états - Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["NWx9sjG3LoU", "Réalités et limites de l'union européenne - Géographie - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["siFljKS_jSE", "France et Europe dans le monde - 3e - Histoire-Géographie - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "g-croquis": [
+    ["Xkd1821rBtk", "Réaliser un schéma : la méthode - Histoire-Géographie - Les Bons Profs", "Les Bons Profs", 0],
+    ["eEL11P-AYE8", "Réussir son croquis et sa carte en maîtrisant le langage cartographique - Méthodologie de Géographie", "La Boîte à Bac", 0]
+  ],
+  "e-valeurs": [
+    ["U-ZPFZ5Cq20", "Valeurs, principes et symboles de la République - Education Civique - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "e-fraternite": [
+    ["YTN-tJ7vz4Y", "Qu'est-ce que la solidarité ? (EMC 5e)", "Éditions Lelivrescolaire.fr", 0]
+  ],
+  "e-engagement": [
+    ["EreNfFZ0RXo", "L'engagement au service de la collectivité - EMC - collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["WKb-D0xJ9x8", "Nationalité, citoyenneté francaise et européenne - Education Civique - 3e -Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "e-institutions": [
+    ["PvtUfuuz2-g", "La France, une République démocratique - Enseignement moral et civique - collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["RLXA0iV9dlg", "La séparation des pouvoirs en France - vidéo animée", "Fonctionnaire territorial", 0]
+  ],
+  "e-droits": [
+    ["HJfHK2F5KI0", "Agir pour l'égalité et refuser les discriminations - EMC - collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "e-situation": [
+    ["fj99FNzSZTc", "EMC : la République - Corrigé d'annale, exercice 3 (Asie, Brevet 2025) - Les Bons Profs", "Les Bons Profs", 0],
+    ["muE75RU3GWI", "BREVET 2026: Les 5 notions d'EMC à maîtriser !!", "CULTURE HG", 0]
+  ],
+  "p-atome": [
+    ["9fiCedUe1Sk", "Atomes et ions - Physique-Chimie - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["TV-leAqi8ps", "Les ATOMES ✅ Cours complet ! (Proton, Neutron, Électron) 💪 3e 🎯 Seconde", "Paul Olivier", 0]
+  ],
+  "p-molecules": [
+    ["e5FJV55AFU8", "FORMULE CHIMIQUE ✅ Atome, molécule, ion ? | Chimie | Collège | Lycée", "Paul Olivier", 0],
+    ["ZvppwGr_j_g", "Transformation chimique - Physique-Chimie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "p-etats": [
+    ["Nj2f2t1Ndj0", "Transferts thermiques : changements d'état - Physique-Chimie - Les Bons Profs", "Les Bons Profs", 0],
+    ["xcI7J6c-xZc", "Transformation physique ou chimique ? Physique-chimie 3e", "digiSchool Collège", 0]
+  ],
+  "p-electricite": [
+    ["iXHSz5ktHPE", "Puissance, intensité et tension - Physique-Chimie - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["LIY45FZozlk", "La LOI D'OHM ✅ Comment calculer facilement ? 💪 4e | 3e 🎯 Exercice BREVET Physique", "Paul Olivier", 0],
+    ["hzYWwg2tovk", "AMPÈREMÈTRE ou VOLTMÈTRE ? ✅ Mesurer : intensité & tension 🎯 Exercice 💪 4e, 3e | Physique", "Paul Olivier", 0]
+  ],
+  "p-vitesse": [
+    ["F8qnKxSbHIA", "Mouvements et vitesse - Physique-Chimie - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["YWsZ7-m5Qvk", "Vitesse et énergie cinétique - Physique-Chimie - 3e - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "p-energie": [
+    ["bt3RNmH5X5w", "Formes, conversions et transferts d'énergie - Physique-Chimie - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["xb8_58ZJBrA", "Puissance et énergie - Physique-Chimie - 3e - Les Bons Profs", "Les Bons Profs", 0],
+    ["GaAGV0EDbf4", "Énergie cinétique et potentielle - Physique-Chimie - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "p-signaux": [
+    ["-3byuN2A9n0", "Propriétés du son - Physique-Chimie - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["J05rXDNgLZM", "Cours 3ème | Brevet – Lumière, son et signaux", "MemoClasse", 0]
+  ],
+  "s-demarche": [
+    ["HeIXP4bUPdQ", "Analyser un document : observer et déduire - SVT - Les Bons Profs", "Les Bons Profs", 0],
+    ["jWXJbbNzhN0", "Fiches outils #2 : Formuler une hypothèse", "Les sciences avec Mike et Arnaud", 0]
+  ],
+  "s-meteo-climat": [
+    ["NwWwjqrkrMg", "Ne pas confondre climat et météo - SVT Collège", "La science infuse", 0]
+  ],
+  "s-rechauffement": [
+    ["sgqMGbtl5fc", "Cours 3ème | Brevet – Le changement climatique expliqué", "MemoClasse", 0],
+    ["g21fiXIR47g", "L'effet de serre: c'est quoi?", "Carbone Scol'ERE", 0]
+  ],
+  "s-ecosysteme": [
+    ["jAhFBz2wsnE", "L'évolution des espèces et de la biodiversité :définitions - SVT - Collège - Les Bons Profs", "Les Bons Profs", 0],
+    ["A0vzKC6AHUE", "Biodiversité et évolution - 3ème - Madame SVT", "Madame SVT", 0]
+  ],
+  "s-genetique": [
+    ["2ezcDb9ONLw", "Les chromosomes et l'ADN : observations microscopiques - SVT - 3e - les Bons Profs", "Les Bons Profs", 0],
+    ["6IOAaNdKCrE", "ADN, chromosomes, gènes, allèles, quelles différences ?", "Sciences, Terre et Vie", 0],
+    ["IbnpiSl8p90", "Les mutations à l'origine des allèles des gènes - SVT - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "s-immunite": [
+    ["YBvwBfFt5vo", "Le Système Immunitaire : Tout Comprendre pour le Brevet (SVT 3e)", "Cours Clairs", 0],
+    ["MUFPwVnV91Y", "Comment notre corps détecte-t-il le non soi ? - SVT - Collège - Les Bons Profs", "Les Bons Profs", 0]
+  ],
+  "t-chaines": [
+    ["uBcx25yGnKA", "Chaîne d'information et chaîne d'énergie", "TECHNOLOGIE COLLEGE RAOUL DUFY", 0],
+    ["nHnc3XBjMsk", "Chaîne d'énergie et chaîne d'information expliquées simplement (techno collège)", "Technobriez", 0]
+  ],
+  "t-fonction": [
+    ["hDaowZ2Ta0k", "Fonction d'usage, fonction technique et solution technique", "Alain Le Berre", 0],
+    ["rGfY9FJMuEQ", "Fonctions Techniques & Solutions Techniques", "FP Energy", 0]
+  ],
+  "t-programmation": [
+    ["5BuA4IcrjfI", "2 minutes de technologie: C'est quoi un algorigramme?", "eduscience", 0]
+  ],
+  "o-structure": [
+    ["Ah9CSPVf_W8", "Méthodologie : construire le plan de son exposé oral (DNB)", "Pierrick MEUNIER", 0],
+    ["2rgdlu21Awg", "Réussir l'oral du brevet - méthodo", "L'Antiseche", 0]
+  ],
+  "o-criteres": [
+    ["hPzKVFskO3E", "Oral du brevet : exemples, grille d'évaluation, eduscol...", "digiSchool Collège", 0],
+    ["R741rlWnLYc", "ORAL DU BREVET : 6 Erreurs à Absolument Éviter !! feat. @MimiLay-Lit", "NOVELCLASS", 0]
+  ],
+  "o-entretien": [
+    ["8rcyYJbtx1c", "L'ORAL DU BREVET 2026: les conseils INDISPENSABLES pour le REUSSIR.", "Les rouages du français", 0],
+    ["0oOAuo_Bvvg", "Le pire oral de Brevet que j'ai entendu... (+ 14 Conseils Pour l'Oral)", "CULTURE HG", 0]
   ]
 };
 window.VIDEO_CHAINES = {

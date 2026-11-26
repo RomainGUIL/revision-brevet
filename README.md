@@ -15,7 +15,7 @@ Aucune installation : ouvrir `index.html` dans Chrome, Edge ou Firefox, ou publi
 | Exercices de maths | Générés à l'infini et corrigés : fractions, pourcentages, Pythagore, équations, conversions, probabilités, médiane. |
 | Thèmes à réviser | 49 thèmes avec une estimation tirée de leur présence dans les 5 sujets 2026 relus (métropole, Amérique du Nord, Antilles-Guyane, Asie, étranger). |
 | Oral | Simulateur et duel à deux avec 12 questions de jury, méthode de l'exposé. |
-| Vidéos de cours | 131 vidéos d'Yvan Monka intégrées (le cours complet de chaque chapitre de maths de 3e, puis une vidéo courte par méthode, relevées dans ses fiches de 3e et vérifiées sur YouTube) (lecteur youtube-nocookie, chargé seulement au clic) pour les chapitres de maths, recherches ciblées sur des chaînes de professeurs pour les autres matières, et « mes passages » : l'élève note un moment précis de la vidéo et la relance à cet endroit. |
+| Vidéos de cours | 261 vidéos vérifiées sur YouTube, pour 84 notions sur 85 : en maths, 131 vidéos d'Yvan Monka (le cours complet de chaque chapitre de 3e, puis une vidéo courte par méthode, relevées dans ses fiches) ; dans les autres matières, des vidéos choisies une à une (Les Bons Profs, Lelivrescolai, SchoolMouv, Paul Olivier…) (lecteur youtube-nocookie, chargé seulement au clic) pour les chapitres de maths, recherches ciblées sur des chaînes de professeurs pour les autres matières, et « mes passages » : l'élève note un moment précis de la vidéo et la relance à cet endroit. |
 | Schémas et explications | 46 schémas SVG dessinés pour l'application (Pythagore, Thalès, trigonométrie, fonctions, volumes, frises, institutions, atome, effet de serre…) et une explication détaillée (en clair, exemple, piège) pour chacune des 85 notions. |
 | Dictée audio | 10 dictées originales lues par la synthèse vocale du navigateur (écoute, dictée par groupes avec la ponctuation annoncée, relecture), corrigées mot à mot. |
 | Exercices de français | Conjugaison générée à l'infini (7 temps, 40 verbes dont 16 irréguliers), 39 phrases d'homophones, 20 accords du participe passé. |
@@ -27,7 +27,10 @@ Aucune installation : ouvrir `index.html` dans Chrome, Edge ou Firefox, ou publi
 | Défis et badges | Points calculés à partir de ce qui est réussi, 10 niveaux, 3 défis du jour, 16 badges, série avec un joker par semaine, confettis (désactivés si l'appareil demande moins d'animations). |
 | Jeux | Pendu du lexique, jeu des paires (dates et événements), et 7 nouvelles sources pour le quiz chrono, en solo ou à plusieurs pour jouer en classe : automatismes, conjugaison, homophones, accords, dates, villes, outre-mer. |
 | Minuteur de concentration | Méthode Pomodoro (25/5, 45/10, 15/3) avec pastille visible sur toutes les pages. |
-| Nouveaux sujets | Sujet de maths de septembre 2026 (Métropole, Antilles-Guyane) avec 25 questions corrigées ; sujet de Polynésie et corrigés de l'APMEP en PDF ; lien vers les sujets de référence 2027 (Éduscol). |
+| Nouveaux sujets | 10 sujets et 164 questions corrigées : en plus des sujets de juin de métropole, les maths de juin (Antilles-Guyane, Polynésie) et de septembre (Métropole, Polynésie), et les sciences de septembre (Métropole). Corrections vérifiées avec les corrigés de l'APMEP et de Pierre Carré. Lien vers les sujets de référence 2027 (Éduscol). |
+| Bilan de la semaine | Jours de révision, flashcards revues, moyenne des questions, notions solides et fragiles, et liste de ce qu'il faut réviser ensuite ; copiable pour un parent ou un professeur. |
+| Oral | 11 flashcards des questions fréquentes du jury, avec une manière de répondre, un exemple et le piège à éviter. |
+| Installation | Bouton « Installer » (ou consigne pour iPhone) pour ouvrir l'application depuis l'écran d'accueil, sans connexion. |
 | Méthode, pièges fréquents, lexique | Méthodes par épreuve avec exemples « réponse faible / réponse complète », erreurs classiques par matière, 43 mots du programme. |
 
 ## Fichiers
@@ -43,6 +46,7 @@ Aucune installation : ouvrir `index.html` dans Chrome, Edge ou Firefox, ou publi
 - `data/videos.js` : vidéos YouTube par notion (identifiant, titre, auteur, début) et chaînes conseillées par matière.
 - `data/francais.js`, `data/frise.js` : dictées, homophones, accords, verbes ; repères chronologiques.
 - `js/plus.js` : pages Vidéos, Dictée audio, Exercices de français, Frise et dates, Simulateur de note, carte des nouveaux sujets.
+- `data/oral_cartes.js` : flashcards des questions du jury.
 - `data/carte.js`, `data/ateliers.js` : carte de France ; réécritures, sujets de rédaction et de développement construit.
 - `js/ateliers.js` : automatismes, carte, réécriture, rédaction, développement construit.
 - `js/jeux.js` : points, niveaux, défis du jour, badges, pendu, jeu des paires, minuteur, sources du quiz chrono. Choix inspirés des études sur la ludification : récompenser la réussite plutôt que le temps passé, peu de badges liés à de vrais progrès, des défis courts, une série qui pardonne un jour manqué, aucun classement public.

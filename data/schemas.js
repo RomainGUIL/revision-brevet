@@ -17,7 +17,10 @@ function arr(x1, y1, x2, y2, c) {   // flèche avec pointe dessinée (pas de mar
   var p = [x2, y2, bx + W * Math.sin(a), by - W * Math.cos(a), bx - W * Math.sin(a), by + W * Math.cos(a)].map(function (v) { return Math.round(v * 10) / 10; });
   return ln(x1, y1, bx, by, c) + '<polygon class="sv-ah" points="' + p.join(',') + '"/>';
 }
-function bx(x, y, w, h, title, sub, c) { return box(x, y, w, h, c) + tm(x + w / 2, y + (sub ? h / 2 - 3 : h / 2 + 5), title) + (sub ? tm(x + w / 2, y + h / 2 + 14, sub, 'sv-s') : ''); }
+function bx(x, y, w, h, title, sub, c) {   // sub === '' : du texte est ajouté dessous, le titre se place en haut de l'encadré
+  var ty = sub ? y + h / 2 - 3 : sub === '' ? y + Math.min(h / 2 + 5, 24) : y + h / 2 + 5;
+  return box(x, y, w, h, c) + tm(x + w / 2, ty, title) + (sub ? tm(x + w / 2, y + h / 2 + 14, sub, 'sv-s') : '');
+}
 function rightAngle(x, y, dx, dy) { return pl((x + dx) + ',' + y + ' ' + (x + dx) + ',' + (y + dy) + ' ' + x + ',' + (y + dy)); }
 
 var S = {};
@@ -42,7 +45,7 @@ S['m-thales'] = ['Thalès : si (MN) // (BC), les triangles AMN et ABC ont des c�
     t(360, 74, 'AM / AB = AN / AC = MN / BC') +
     t(360, 104, 'Exemple : AM = 3, AB = 6, BC = 8', 'sv-l') + t(360, 128, '3 / 6 = MN / 8  →  MN = 8 × 3 ÷ 6 = 4', 'sv-l') +
     t(360, 160, 'Configuration « papillon » : même', 'sv-s') + t(360, 176, 'égalité, les droites se croisent en A.', 'sv-s') +
-    t(360, 200, 'Réciproque : rapports égaux + même ordre → parallèles.', 'sv-s'), 'Configuration de Thalès')];
+    t(360, 200, 'Réciproque : rapports égaux → parallèles.', 'sv-s'), 'Configuration de Thalès')];
 
 S['m-trigo'] = ['Trigonométrie (triangle rectangle) : SOH CAH TOA. On choisit la formule qui relie l\'angle connu, le côté connu et le côté cherché.',
   svg(640, 250,
@@ -59,7 +62,7 @@ S['m-fonctions'] = ['Lire un graphique : l\'image se lit sur l\'axe vertical (on
   svg(640, 280,
     ln(40, 240, 330, 240) + ln(60, 260, 60, 20) + arr(320, 240, 336, 240) + arr(60, 30, 60, 14) +
     t(338, 256, 'x', 'sv-s') + t(68, 22, 'y', 'sv-s') +
-    ln(60, 220, 320, 60, 'sv-thick') + t(250, 92, 'f(x) = 0,6x + 1', 'sv-l') +
+    ln(60, 195, 320, 85, 'sv-thick') + t(80, 60, 'f(x) = 0,6x + 1', 'sv-l') +
     '<line class="sv-a" stroke-dasharray="4 4" x1="190" y1="240" x2="190" y2="140"/><line class="sv-a" stroke-dasharray="4 4" x1="190" y1="140" x2="60" y2="140"/>' +
     circ(190, 140, 4, 'sv-ah') + t(184, 256, '2', 'sv-l') + t(40, 144, '2,2', 'sv-l') +
     box(370, 30, 255, 220, 'sv-acc') +
@@ -75,8 +78,8 @@ S['m-aires'] = ['Formulaire des aires et volumes du collège. Un volume se calcu
     box(515, 20, 150, 120) + poly('590,36 556,92 606,96 628,84', 'sv-box sv-acc') + ln(590, 36, 606, 96) + tm(590, 112, 'Pyramide', 'sv-t') + tm(590, 130, 'V = aire base × h ÷ 3', 'sv-s') +
     box(20, 155, 150, 125) + circ(95, 200, 30, 'sv-box sv-acc') + '<ellipse class="sv-a" cx="95" cy="200" rx="30" ry="8" fill="none"/>' + tm(95, 250, 'Boule', 'sv-t') + tm(95, 268, 'V = 4/3 × π × r³', 'sv-s') +
     box(185, 155, 480, 125, 'sv-acc') + t(205, 184, 'Aires') +
-    t(205, 208, 'Rectangle : L × l      Triangle : base × hauteur ÷ 2', 'sv-l') +
-    t(205, 230, 'Disque : π × r²      Périmètre du cercle : 2 × π × r', 'sv-l') +
+    t(205, 208, 'Rectangle : L × l ; Triangle : base × hauteur ÷ 2', 'sv-l') +
+    t(205, 230, 'Disque : π × r² ; Périmètre du cercle : 2 × π × r', 'sv-l') +
     t(205, 252, 'Sphère : 4 × π × r²', 'sv-l') + t(205, 272, '1 L = 1 dm³ = 1 000 cm³ ; 1 m³ = 1 000 L', 'sv-s'), 'Formules d\'aires et de volumes')];
 function rectSolid(x, y) { return poly(x + ',' + (y + 12) + ' ' + (x + 60) + ',' + (y + 12) + ' ' + (x + 60) + ',' + (y + 44) + ' ' + x + ',' + (y + 44), 'sv-box sv-acc') + poly(x + ',' + (y + 12) + ' ' + (x + 16) + ',' + y + ' ' + (x + 76) + ',' + y + ' ' + (x + 60) + ',' + (y + 12), 'sv-box') + poly((x + 60) + ',' + (y + 12) + ' ' + (x + 76) + ',' + y + ' ' + (x + 76) + ',' + (y + 32) + ' ' + (x + 60) + ',' + (y + 44), 'sv-box'); }
 
@@ -88,7 +91,7 @@ S['m-proportion'] = ['Proportionnalité : on passe d\'une ligne à l\'autre en m
     arr(400, 58, 400, 104) + t(408, 86, '× 3', 'sv-t') +
     box(30, 150, 580, 64, 'sv-acc') +
     t(48, 176, 'Produit en croix : ? = 7 × 6 ÷ 2 = 21 €') +
-    t(48, 200, 'Augmenter de 20 % : × 1,20     Baisser de 20 % : × 0,80     Coefficient multiplicateur = 1 ± t/100', 'sv-s'), 'Tableau de proportionnalité')];
+    t(48, 200, 'Augmenter de 20 % : × 1,20 ; Baisser de 20 % : × 0,80 ; Coefficient multiplicateur = 1 ± t/100', 'sv-s'), 'Tableau de proportionnalité')];
 
 S['m-stats'] = ['Médiane : on range la série dans l\'ordre croissant ; la médiane partage la série en deux groupes de même effectif. Moyenne = somme ÷ effectif ; étendue = max − min.',
   svg(640, 200,
@@ -97,7 +100,7 @@ S['m-stats'] = ['Médiane : on range la série dans l\'ordre croissant ; la méd
     t(40, 32, 'Série rangée (7 valeurs)', 'sv-s') +
     box(40, 125, 560, 62, 'sv-acc') +
     t(58, 150, 'Moyenne = (3 + 5 + 7 + 8 + 11 + 12 + 14) ÷ 7 = 60 ÷ 7 ≈ 8,6', 'sv-l') +
-    t(58, 174, 'Étendue = 14 − 3 = 11      Effectif pair : médiane = moyenne des 2 valeurs du milieu', 'sv-s'), 'Médiane d\'une série')];
+    t(58, 174, 'Étendue = 14 − 3 = 11 ; Effectif pair : médiane = moyenne des 2 valeurs du milieu', 'sv-s'), 'Médiane d\'une série')];
 
 S['m-proba'] = ['Arbre de probabilités : on multiplie le long d\'une branche, on additionne les issues qui réalisent l\'événement. La somme des probabilités issues d\'un même nœud vaut 1.',
   svg(640, 260,
@@ -107,7 +110,7 @@ S['m-proba'] = ['Arbre de probabilités : on multiplie le long d\'une branche, o
     ln(260, 70, 380, 35) + ln(260, 70, 380, 100) + ln(260, 190, 380, 160) + ln(260, 190, 380, 225) +
     t(305, 42, '1/2', 'sv-l') + t(305, 98, '1/2', 'sv-l') + t(305, 166, '1/4', 'sv-l') + t(305, 222, '3/4', 'sv-l') +
     t(386, 40, 'R : 1/3 × 1/2 = 1/6', 'sv-l') + t(386, 105, 'V : 1/3 × 1/2 = 1/6', 'sv-l') + t(386, 165, 'R : 2/3 × 1/4 = 1/6', 'sv-l') + t(386, 230, 'V : 2/3 × 3/4 = 1/2', 'sv-l') +
-    t(386, 136, 'P(une rouge au moins…) : on additionne', 'sv-s'), 'Arbre pondéré de probabilités')];
+    t(386, 136, 'P(R au 2e tirage) = 1/6 + 1/6 = 1/3', 'sv-s'), 'Arbre pondéré de probabilités')];
 
 S['m-transfo'] = ['Les transformations : la symétrie axiale (pliage), la symétrie centrale (demi-tour), la translation (glissement), la rotation (on tourne autour d\'un centre) et l\'homothétie (agrandissement ou réduction de rapport k).',
   svg(700, 200,
@@ -151,20 +154,20 @@ S['m-fractions'] = ['Fractions : pour additionner, même dénominateur ; pour mu
   svg(640, 200,
     [0, 1, 2, 3].map(function (i) { return box(30 + i * 45, 40, 45, 50, i < 3 ? 'sv-hi' : '', 0); }).join('') + tm(120, 112, '3/4', 'sv-t') +
     [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return box(250 + i * 22.5, 40, 22.5, 50, i < 6 ? 'sv-hi' : '', 0); }).join('') + tm(340, 112, '6/8 = 3/4', 'sv-t') +
-    box(30, 130, 580, 60, 'sv-acc') + t(46, 154, '1/4 + 2/3 = 3/12 + 8/12 = 11/12      2/3 × 5/7 = 10/21', 'sv-l') + t(46, 178, '3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8      Simplifier : diviser en haut et en bas par le même nombre', 'sv-s'), 'Fractions égales')];
+    box(30, 130, 580, 60, 'sv-acc') + t(46, 154, '1/4 + 2/3 = 3/12 + 8/12 = 11/12 ; 2/3 × 5/7 = 10/21', 'sv-l') + t(46, 178, '3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8 ; Simplifier : diviser en haut et en bas par le même nombre', 'sv-s'), 'Fractions égales')];
 
 S['m-vitesse'] = ['Vitesse, distance, durée : v = d ÷ t ; d = v × t ; t = d ÷ v. Attention aux unités : 1 h 30 min = 1,5 h (et pas 1,3 h).',
   svg(620, 200,
     poly('130,30 40,180 220,180', 'sv-box sv-acc') + ln(75, 120, 185, 120) + ln(130, 120, 130, 180) +
     tm(130, 100, 'd') + tm(98, 160, 'v') + tm(162, 160, 't') +
-    box(260, 30, 340, 150, 'sv-acc') + t(276, 58, 'On cache la grandeur cherchée :') + t(276, 84, 'v = d ÷ t   (km/h si d en km, t en h)', 'sv-l') + t(276, 108, 'd = v × t', 'sv-l') + t(276, 132, 't = d ÷ v', 'sv-l') +
+    box(260, 30, 340, 150, 'sv-acc') + t(276, 58, 'On cache la grandeur cherchée :') + t(276, 84, 'v = d ÷ t (km/h si d en km, t en h)', 'sv-l') + t(276, 108, 'd = v × t', 'sv-l') + t(276, 132, 't = d ÷ v', 'sv-l') +
     t(276, 162, '45 min = 0,75 h ; 1 m/s = 3,6 km/h', 'sv-s'), 'Triangle vitesse distance durée')];
 
 S['m-conversions'] = ['Tableau de conversion : pour les longueurs, chaque colonne vaut 10 fois la suivante ; pour les aires 100 fois (2 chiffres par colonne) ; pour les volumes 1 000 fois (3 chiffres).',
   svg(640, 170,
     ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'].map(function (u, i) { return box(30 + i * 82, 30, 82, 44, u === 'm' ? 'sv-hi' : '', 0) + tm(71 + i * 82, 58, u); }).join('') +
     arr(80, 92, 580, 92) + tm(330, 112, '× 10 à chaque colonne vers la droite', 'sv-l') +
-    t(30, 140, 'Aires : m² → cm² : × 10 000 (100 × 100)    Volumes : m³ → dm³ : × 1 000 ; 1 dm³ = 1 L', 'sv-s') + t(30, 160, 'Durées : 1 h = 60 min = 3 600 s (pas de système décimal !)', 'sv-s'), 'Tableau de conversion des longueurs')];
+    t(30, 140, 'Aires : m² → cm² : × 10 000 (100 × 100) ; Volumes : m³ → dm³ : × 1 000 ; 1 dm³ = 1 L', 'sv-s') + t(30, 160, 'Durées : 1 h = 60 min = 3 600 s (pas de système décimal !)', 'sv-s'), 'Tableau de conversion des longueurs')];
 
 S['m-scratch'] = ['Un programme Scratch se lit de haut en bas. Les blocs « répéter » font une boucle, « si… alors… sinon » une condition, et les variables gardent une valeur.',
   svg(620, 240,
@@ -179,18 +182,18 @@ S['m-scratch'] = ['Un programme Scratch se lit de haut en bas. Les blocs « rép
 
 S['m-puissances'] = ['Puissances de 10 et notation scientifique : a × 10ⁿ avec 1 ≤ a < 10. Un exposant négatif indique un nombre plus petit que 1.',
   svg(620, 170,
-    box(30, 30, 560, 54, 'sv-acc') + t(46, 62, '10³ = 1 000   10² = 100   10¹ = 10   10⁰ = 1   10⁻¹ = 0,1   10⁻³ = 0,001') +
+    box(30, 30, 560, 54, 'sv-acc') + t(46, 62, '10³ = 1 000 ; 10² = 100 ; 10¹ = 10 ; 10⁰ = 1 ; 10⁻¹ = 0,1 ; 10⁻³ = 0,001') +
     t(30, 116, '45 000 = 4,5 × 10⁴ (la virgule recule de 4 rangs)', 'sv-l') + t(30, 140, '0,0072 = 7,2 × 10⁻³ (la virgule avance de 3 rangs)', 'sv-l') +
     t(30, 162, 'Règles : 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ ;  10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ ;  (10ᵃ)ᵇ = 10ᵃˣᵇ', 'sv-s'), 'Puissances de 10')];
 
 /* ───── Français ───── */
 S['fr-classes'] = ['Classes grammaticales : la nature d\'un mot (ce qu\'il est dans le dictionnaire). Les mots variables changent de forme (genre, nombre, personne) ; les invariables jamais.',
-  svg(680, 230,
-    bx(270, 14, 140, 38, 'Les mots', '', 'sv-acc') + ln(340, 52, 170, 80) + ln(340, 52, 510, 80) +
-    bx(80, 80, 180, 36, 'Variables', '', 'sv-hi') + bx(420, 80, 180, 36, 'Invariables', '', 'sv-hi') +
-    ['nom', 'déterminant', 'adjectif', 'pronom', 'verbe'].map(function (m, i) { return ln(170, 116, 30 + i * 70 + 30, 150) + box(30 + i * 70 - 4, 150, 68, 30, 'sv-acc', 6) + tm(30 + i * 70 + 30, 170, m, 'sv-l'); }).join('') +
-    ['adverbe', 'préposition', 'conj. coord.', 'conj. sub.', 'interjection'].map(function (m, i) { return ln(510, 116, 380 + i * 62 + 28, 150) + box(380 + i * 62 - 4, 150, 62, 30, 'sv-acc', 6) + tm(380 + i * 62 + 27, 170, m, 'sv-s'); }).join('') +
-    t(30, 212, 'Conjonctions de coordination : mais, ou, et, donc, or, ni, car.  Subordination : que, quand, comme, si, lorsque, puisque…', 'sv-s'), 'Les classes grammaticales')];
+  svg(780, 236,
+    bx(320, 14, 140, 38, 'Les mots', '', 'sv-acc') + ln(390, 52, 195, 80) + ln(390, 52, 590, 80) +
+    bx(105, 80, 180, 36, 'Variables', '', 'sv-hi') + bx(500, 80, 180, 36, 'Invariables', '', 'sv-hi') +
+    ['nom', 'déterminant', 'adjectif', 'pronom', 'verbe'].map(function (m, i) { var x = 10 + i * 76; return ln(195, 116, x + 36, 150) + box(x, 150, 72, 30, 'sv-acc', 6) + tm(x + 36, 170, m, 'sv-s'); }).join('') +
+    ['adverbe', 'préposition', 'conj. coord.', 'conj. sub.', 'interjection'].map(function (m, i) { var x = 398 + i * 76; return ln(590, 116, x + 36, 150) + box(x, 150, 72, 30, 'sv-acc', 6) + tm(x + 36, 170, m, 'sv-s'); }).join('') +
+    t(10, 210, 'Conjonctions de coordination : mais, ou, et, donc, or, ni, car.', 'sv-s') + t(10, 228, 'Conjonctions de subordination : que, quand, comme, si, lorsque, puisque…', 'sv-s'), 'Les classes grammaticales')];
 
 S['fr-fonctions'] = ['Fonctions : le rôle du mot dans la phrase. On trouve d\'abord le verbe, puis son sujet (« Qui est-ce qui ? »), puis ses compléments.',
   svg(680, 200,
@@ -236,7 +239,7 @@ S['h-2gm'] = ['La Seconde Guerre mondiale : guerre d\'anéantissement, génocide
   svg(700, 170, frise(1939, 1946, [[1939.67, '1er sept. Pologne'], [1940.45, 'Défaite France'], [1941.95, 'URSS, USA'], [1943.1, 'Stalingrad'], [1944.43, '6 juin Débarquement'], [1945.35, '8 mai 1945']], 'Génocide (« Solution finale » 1942)', 1941.5, 1945) +
     t(20, 150, 'Japon : Hiroshima et Nagasaki (6 et 9 août 1945), capitulation le 2 septembre 1945.', 'sv-s'), 'Frise de la Seconde Guerre mondiale')];
 function frise(a, b, ev, bande, ba, bb, step) {
-  var X = function (y) { return 30 + (y - a) / (b - a) * 640; }, h = arr(20, 80, 685, 80);
+  var X = function (y) { return 60 + (y - a) / (b - a) * 600; }, h = arr(20, 80, 685, 80);
   for (var y = a; y <= b; y += step || 1) h += ln(X(y), 74, X(y), 86) + tm(X(y), 102, String(y), 'sv-s');
   if (bande) h += box(X(ba), 112, X(bb) - X(ba), 22, 'sv-v2', 4) + tm((X(ba) + X(bb)) / 2, 128, bande, 'sv-s');
   ev.forEach(function (e, i) { var x = X(e[0]); h += circ(x, 80, 5, 'sv-ah') + ln(x, 75, x, i % 2 ? 46 : 30) + tm(x, i % 2 ? 42 : 26, e[1], 'sv-l'); });
@@ -251,12 +254,12 @@ S['h-guerre-froide'] = ['La guerre froide (1947-1991) : deux blocs s\'opposent s
     t(20, 168, 'Crises : blocus de Berlin (1948-1949), mur de Berlin (1961), Cuba (1962).', 'sv-l') + t(20, 190, 'Fin : chute du mur (9 novembre 1989), disparition de l\'URSS (décembre 1991).', 'sv-l'), 'Les deux blocs de la guerre froide')];
 
 S['h-europe'] = ['La construction européenne : de 6 pays fondateurs (1957) à 27 États membres aujourd\'hui.',
-  svg(700, 180, frise(1950, 2030, [], '', 0, 0, 10) +
-    [[1951, 'CECA'], [1957, 'Traité de Rome (6)'], [1992, 'Maastricht : UE'], [2002, 'Euro'], [2004, 'Élargissement (25)'], [2020, 'Brexit (27)']].map(function (e, i) { var x = 30 + (e[0] - 1950) / 80 * 640; return circ(x, 80, 5, 'sv-ah') + ln(x, 75, x, i % 2 ? 46 : 30) + tm(x, i % 2 ? 42 : 26, e[1], 'sv-l'); }).join('') +
-    t(20, 150, 'Six fondateurs : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg. Espace Schengen : libre circulation.', 'sv-s'), 'Frise de la construction européenne')];
+  svg(700, 190, frise(1950, 2030, [], '', 0, 0, 10) +
+    [[1951, 'CECA (1951)', 30], [1957, 'Traité de Rome (1957)', 124], [1992, 'Maastricht (1992)', 30], [2002, 'Euro (2002)', 124], [2004, 'Élargissement (2004)', 46], [2020, 'Brexit (2020)', 30]].map(function (e) { var x = 60 + (e[0] - 1950) / 80 * 600, bas = e[2] > 80; return circ(x, 80, 5, 'sv-ah') + ln(x, bas ? 85 : 75, x, bas ? e[2] - 12 : e[2] + 4) + tm(x, e[2], e[1], 'sv-l'); }).join('') +
+    t(20, 160, 'Six fondateurs : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg. Espace Schengen : libre circulation.', 'sv-s'), 'Frise de la construction européenne')];
 
 S['h-totalitarismes'] = ['Les régimes totalitaires (URSS de Staline, Allemagne nazie) contrôlent tout : un parti unique, un chef adulé, la propagande, la terreur, l\'embrigadement de la jeunesse.',
-  svg(680, 200,
+  svg(680, 214,
     circ(340, 100, 46, 'sv-box sv-hi') + tm(340, 96, 'Régime') + tm(340, 114, 'totalitaire') +
     [['Parti unique', 120, 36], ['Culte du chef', 560, 36], ['Propagande', 110, 164], ['Terreur, police', 570, 164], ['Embrigadement', 340, 186]].map(function (e) { return box(e[1] - 70, e[2] - 18, 140, 32, 'sv-acc') + tm(e[1], e[2] + 3, e[0], 'sv-l') + ln(e[1] + (e[1] < 340 ? 70 : e[1] > 340 ? -70 : 0), e[2] + (e[2] > 100 ? -18 : 14), 340 + (e[1] < 340 ? -40 : e[1] > 340 ? 40 : 0), 100 + (e[2] > 100 ? 30 : -30)); }).join(''), 'Caractéristiques des régimes totalitaires')];
 
@@ -268,10 +271,10 @@ S['h-vichy'] = ['La France dans la guerre : après la défaite de juin 1940, le 
 
 /* ───── Géographie ───── */
 S['g-aires-urbaines'] = ['Une aire d\'attraction d\'une ville (ancienne « aire urbaine ») : le pôle (ville-centre et banlieue) et la couronne périurbaine, dont au moins 15 % des actifs travaillent dans le pôle.',
-  svg(680, 240,
+  svg(680, 244,
     circ(170, 120, 105, 'sv-box') + circ(170, 120, 68, 'sv-box sv-acc') + circ(170, 120, 32, 'sv-box sv-hi') +
     tm(170, 124, 'Centre') + tm(170, 76, 'Banlieue', 'sv-l') + tm(170, 36, 'Couronne périurbaine', 'sv-s') +
-    arr(260, 170, 205, 135) + t(232, 196, 'navettes domicile-travail', 'sv-s') +
+    arr(262, 196, 205, 135) + t(178, 236, 'navettes domicile-travail', 'sv-s') +
     box(310, 20, 355, 200, 'sv-acc') + t(326, 48, 'Métropolisation') + t(326, 72, 'Concentration des hommes, des activités', 'sv-s') + t(326, 88, 'et des pouvoirs dans les grandes villes.', 'sv-s') +
     t(326, 118, 'Périurbanisation') + t(326, 142, 'Les villes s\'étalent : maisons individuelles,', 'sv-s') + t(326, 158, 'voiture, zones commerciales en périphérie.', 'sv-s') +
     t(326, 190, 'Environ 93 % des Français vivent dans', 'sv-s') + t(326, 206, 'l\'aire d\'attraction d\'une ville.', 'sv-s'), 'Schéma d\'une aire d\'attraction urbaine')];
@@ -289,8 +292,8 @@ S['e-institutions'] = ['Les institutions de la Ve République (Constitution de 1
     bx(20, 30, 220, 110, 'Pouvoir exécutif', '', 'sv-acc') + t(34, 88, 'Président (élu pour 5 ans)', 'sv-s') + t(34, 106, 'nomme le Premier ministre', 'sv-s') + t(34, 124, 'et le gouvernement', 'sv-s') +
     bx(260, 30, 200, 110, 'Pouvoir législatif', '', 'sv-acc') + t(274, 88, 'Parlement : Assemblée', 'sv-s') + t(274, 106, 'nationale + Sénat', 'sv-s') + t(274, 124, 'vote les lois et contrôle', 'sv-s') +
     bx(480, 30, 200, 110, 'Pouvoir judiciaire', '', 'sv-acc') + t(494, 88, 'Juges indépendants', 'sv-s') + t(494, 106, 'appliquent la loi', 'sv-s') + t(494, 124, 'et jugent', 'sv-s') +
-    arr(300, 200, 150, 142) + arr(380, 200, 380, 142) + t(160, 180, 'élisent (suffrage universel direct)', 'sv-s') +
-    arr(260, 120, 242, 120) + t(160, 160, '', 'sv-s'), 'Les pouvoirs de la Ve République')];
+    arr(300, 200, 150, 142) + arr(380, 200, 380, 142) + t(20, 226, 'élisent (suffrage universel direct)', 'sv-s') +
+    'Les pouvoirs de la Ve République')];
 
 S['e-valeurs'] = ['Les valeurs et symboles de la République française (article 1er et 2 de la Constitution).',
   svg(680, 170,
@@ -323,7 +326,7 @@ S['p-electricite'] = ['Circuits : en série, l\'intensité est la même partout 
 S['p-energie'] = ['Une chaîne énergétique : un convertisseur transforme une forme d\'énergie en une autre. L\'énergie totale se conserve, mais une partie est « perdue » (souvent en chaleur).',
   svg(680, 200,
     bx(20, 60, 150, 50, 'Énergie chimique', 'carburant', 'sv-acc') + arr(172, 85, 238, 85) +
-    bx(240, 50, 180, 70, 'Moteur', 'convertisseur', 'sv-hi') + arr(422, 75, 488, 75) + bx(490, 50, 170, 50, 'Énergie cinétique', 'mouvement (utile)', 'sv-acc') +
+    bx(240, 50, 180, 70, 'Moteur', 'convertisseur', 'sv-v2') + arr(422, 75, 488, 75) + bx(490, 50, 170, 50, 'Énergie cinétique', 'mouvement (utile)', 'sv-acc') +
     arr(330, 122, 330, 160) + tm(330, 180, 'Énergie thermique (pertes)', 'sv-l') +
     t(20, 150, 'Ec = ½ × m × v²', 'sv-t') + t(490, 140, 'Rendement = utile ÷ reçue', 'sv-s'), 'Chaîne énergétique d\'un moteur')];
 
@@ -347,7 +350,7 @@ S['s-immunite'] = ['La défense de l\'organisme : barrières (peau, muqueuses), 
   svg(700, 180,
     bx(10, 40, 150, 70, 'Barrières', 'peau, muqueuses', 'sv-acc') + arr(162, 75, 188, 75) +
     bx(190, 40, 160, 70, 'Réaction rapide', 'phagocytes, inflammation', 'sv-acc') + arr(352, 75, 378, 75) +
-    bx(380, 40, 160, 70, 'Réaction lente', 'lymphocytes, anticorps', 'sv-hi') + arr(542, 75, 568, 75) +
+    bx(380, 40, 160, 70, 'Réaction lente', 'lymphocytes, anticorps', 'sv-v1') + arr(542, 75, 568, 75) +
     bx(570, 40, 120, 70, 'Mémoire', 'vaccin', 'sv-v2') +
     t(10, 150, 'Antibiotiques : efficaces contre les bactéries, pas contre les virus. Hygiène et asepsie limitent la contamination.', 'sv-s'), 'Les étapes de la défense immunitaire')];
 
@@ -355,21 +358,21 @@ S['s-rechauffement'] = ['L\'effet de serre : le Soleil chauffe la Terre, qui ren
   svg(680, 240,
     circ(70, 60, 34, 'sv-box sv-v2') + tm(70, 64, 'Soleil', 'sv-l') +
     '<path class="sv-box" d="M 0 230 Q 340 150 680 230 Z"/>' + tm(340, 222, 'Terre', 'sv-t') +
-    '<path class="sv-a" stroke-dasharray="6 5" d="M 0 120 Q 340 40 680 120"/>' + t(520, 96, 'atmosphère + GES', 'sv-l') +
-    arr(100, 90, 300, 186) + t(150, 130, 'rayonnement solaire', 'sv-s') +
-    arr(380, 184, 470, 94) + arr(470, 94, 430, 180) + t(470, 150, 'infrarouges en partie retenus', 'sv-s') +
-    arr(560, 186, 620, 40) + t(590, 30, 'vers l\'espace', 'sv-s'), 'Schéma de l\'effet de serre')];
+    '<path class="sv-a" stroke-dasharray="6 5" d="M 0 120 Q 340 40 680 120"/>' + t(420, 60, 'atmosphère + GES', 'sv-l') +
+    arr(100, 90, 300, 186) + t(40, 160, 'rayonnement solaire', 'sv-s') +
+    arr(380, 184, 470, 94) + arr(470, 94, 430, 180) + t(480, 176, 'infrarouges en partie retenus', 'sv-s') +
+    arr(645, 186, 668, 52) + t(590, 40, 'vers l\'espace', 'sv-s'), 'Schéma de l\'effet de serre')];
 
 S['s-ecosysteme'] = ['Un réseau trophique : la flèche signifie « est mangé par ». Les végétaux (producteurs) sont à la base ; les décomposeurs recyclent la matière.',
   svg(680, 190,
     bx(20, 70, 120, 44, 'Herbe', 'producteur', 'sv-acc') + arr(142, 92, 198, 92) + bx(200, 70, 120, 44, 'Criquet', 'consommateur 1', '') + arr(322, 92, 378, 92) +
     bx(380, 70, 120, 44, 'Lézard', 'consommateur 2', '') + arr(502, 92, 548, 92) + bx(550, 70, 120, 44, 'Buse', 'consommateur 3', 'sv-hi') +
-    t(20, 40, 'Lire la flèche : « est mangé par »', 'sv-l') + bx(220, 140, 260, 40, 'Décomposeurs (champignons, bactéries)', '', 'sv-v2'), 'Chaîne alimentaire')];
+    t(20, 40, 'Lire la flèche : « est mangé par »', 'sv-l') + bx(180, 140, 330, 40, 'Décomposeurs (champignons, bactéries)', '', 'sv-v2'), 'Chaîne alimentaire')];
 
 S['s-meteo-climat'] = ['Météo ou climat ? La météo, c\'est le temps qu\'il fait à un endroit sur quelques jours ; le climat, ce sont les moyennes sur au moins 30 ans.',
   svg(680, 160,
     bx(20, 30, 300, 100, 'Météorologie', 'temps à court terme (jours)', 'sv-acc') + t(36, 116, 'ex. : orage demain à Lyon', 'sv-s') +
-    bx(360, 30, 300, 100, 'Climat', 'moyennes sur 30 ans ou plus', 'sv-hi') + t(376, 116, 'ex. : climat océanique en Bretagne', 'sv-s'), 'Météo et climat')];
+    bx(360, 30, 300, 100, 'Climat', 'moyennes sur 30 ans ou plus', 'sv-v2') + t(376, 116, 'ex. : climat océanique en Bretagne', 'sv-s'), 'Météo et climat')];
 
 /* ───── Technologie ───── */
 S['t-chaines'] = ['Chaîne d\'information (acquérir, traiter, communiquer) et chaîne d\'énergie (alimenter, distribuer, convertir, transmettre) d\'un objet technique, par exemple un portail automatique.',

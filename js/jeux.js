@@ -235,6 +235,67 @@
   }, 1000);
   window.addEventListener('hashchange', function () { setTimeout(function () { pill(); verifierBadges(); }, 0); });
 
+  /* ───── Bilan de la semaine : ce qui est su, ce qui est fragile, quoi réviser ensuite ───── */
+  function bilanSemaine() {
+    var S = E.state(), now = Date.now(), J7 = now - 7 * 86400000, NOT = E.allNotions();
+    var jours = 0, activites = 0;
+    for (var i = 0; i < 7; i++) { var d = new Date(now - i * 86400000), v = (S.days || {})[E.dkey(d)] || 0; if (v) jours++; activites += v; }
+    var revues = Object.keys(S.cards || {}).filter(function (id) { return (S.cards[id].last || 0) >= J7; });
+    var parId = {}; NOT.forEach(function (n) { parId[n.id] = n; });
+    var fragiles = Object.keys(S.cards || {}).filter(function (id) { var c = S.cards[id]; return parId[id] && !S.learned[id] && c.n && ((c.lapses || 0) > 0 || (c.s || 0) < 3); })
+      .map(function (id) { return parId[id]; }).sort(function (a, b) { return b.imp - a.imp || (S.cards[b.id].lapses || 0) - (S.cards[a.id].lapses || 0); });
+    var solides = NOT.filter(function (n) { var c = (S.cards || {})[n.id]; return S.learned[n.id] || c && (c.s || 0) >= 21; }).length;
+    var rep = [], th = {}, C = window.CORRECTIONS || {}, T = window.THEMES_PLUS || window.THEMES || {};
+    Object.keys(S.answers || {}).forEach(function (id) {
+      var p = id.split('#'), corr = C[p[0]] && C[p[0]][p[1]];
+      (S.answers[id] || []).forEach(function (a) {
+        if (a.d < J7) return; rep.push(a.note);
+        if (corr) corr[0].split(' ').forEach(function (t) { if (!t) return; th[t] = th[t] || { n: 0, s: 0 }; th[t].n++; th[t].s += a.note; });
+      });
+    });
+    var moy = rep.length ? rep.reduce(function (a, b) { return a + b; }, 0) / rep.length : null;
+    var faibles = Object.keys(th).map(function (t) { return { t: t, m: th[t].s / th[t].n, n: th[t].n }; }).filter(function (x) { return x.m < 0.6; }).sort(function (a, b) { return a.m - b.m; }).slice(0, 3);
+    var jamais = NOT.filter(function (n) { return n.imp === 3 && !(S.cards || {})[n.id] && !S.learned[n.id]; }).slice(0, 3);
+    var conseils = [];
+    if (jours < 4) conseils.push('Viser au moins 4 jours de révision la semaine prochaine, même 15 minutes : la régularité compte plus que la durée.');
+    fragiles.slice(0, 3).forEach(function (n) { conseils.push('Revoir « ' + n.titre + ' » (' + E.matLabel(n.mat) + ') : notion encore fragile.'); });
+    faibles.forEach(function (x) { conseils.push('Retravailler le thème « ' + ((T[x.t] || [x.t])[0]) + ' » : moyenne de ' + E.sur20(x.m) + ' / 20 cette semaine.'); });
+    jamais.forEach(function (n) { conseils.push('Découvrir « ' + n.titre + ' » (indispensable, jamais révisé).'); });
+    if (!conseils.length) conseils.push('Très bonne semaine : continue avec les défis du jour et un sujet complet en conditions d\'examen.');
+    return { jours: jours, activites: activites, revues: revues.length, fragiles: fragiles, solides: solides, total: NOT.length, rep: rep.length, moy: moy, conseils: conseils.slice(0, 6) };
+  }
+  function bilanHtml() {
+    var b = bilanSemaine();
+    return '<h2>Bilan des 7 derniers jours</h2><div class="card"><div class="grid stats">' +
+      [[b.jours + ' / 7', 'jours de révision'], [b.revues, 'flashcards revues'], [b.rep ? b.rep + (b.moy != null ? ' · ' + E.sur20(b.moy) + '/20' : '') : '0', 'questions de sujets'], [b.solides + ' / ' + b.total, 'notions solides']]
+        .map(function (x) { return '<div class="stat"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
+      (b.fragiles.length ? '<p class="small"><b>Encore fragile :</b> ' + b.fragiles.slice(0, 6).map(function (n) { return esc(n.titre); }).join(', ') + (b.fragiles.length > 6 ? '…' : '') + '</p>' : '') +
+      '<h4>À réviser ensuite</h4><ol class="small">' + b.conseils.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol>' +
+      '<div class="row"><button class="btn ghost small" data-a="bilancopie">Copier le bilan (pour un parent ou un professeur)</button></div></div>';
+  }
+  ACT.bilancopie = function () {
+    var b = bilanSemaine(), t = 'Bilan de révision du brevet — 7 derniers jours\n' + b.jours + ' jours de révision sur 7 ; ' + b.revues + ' flashcards revues ; ' + b.rep + ' questions de sujets' + (b.moy != null ? ' (moyenne ' + E.sur20(b.moy) + ' / 20)' : '') + ' ; ' + b.solides + ' notions solides sur ' + b.total + '.\nÀ réviser ensuite :\n- ' + b.conseils.join('\n- ');
+    try { navigator.clipboard.writeText(t).then(function () { E.toast('Bilan copié.'); }, function () { E.toast('Copie impossible : sélectionne le texte à la main.'); }); } catch (e) { E.toast('Copie impossible dans ce navigateur.'); }
+  };
+  var progres0 = V.progres;
+  V.progres = function (a, b) { var h = progres0(a, b), i = h.indexOf('<h2>Badges'); return i >= 0 ? h.slice(0, i) + bilanHtml() + h.slice(i) : h + bilanHtml(); };
+
+  /* ───── Installer l'application sur le téléphone ou l'ordinateur (application web, fonctionne hors ligne) ───── */
+  var invite = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invite = e; if (E.curRoute() === 'accueil') E.rerender(); });
+  window.addEventListener('appinstalled', function () { invite = null; E.toast('Application installée : elle s\'ouvre maintenant depuis l\'écran d\'accueil.'); });
+  function installee() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  function carteInstall() {
+    if (installee() || !/^https?:/.test(location.protocol)) return '';
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (!invite && !ios) return '';
+    return '<div class="card install"><div class="row sp"><div><b>Installer Révision Brevet</b><p class="small muted" style="margin:.2rem 0 0">Une icône sur l\'écran d\'accueil, en plein écran, et utilisable sans connexion.</p></div>' +
+      (invite ? '<button class="btn" data-a="installer">Installer</button>' : '<p class="small" style="margin:0">Sur iPhone : touche <b>Partager</b> puis <b>Sur l\'écran d\'accueil</b>.</p>') + '</div></div>';
+  }
+  ACT.installer = function () { if (!invite) return; invite.prompt(); invite.userChoice.then(function () { invite = null; E.rerender(); }); };
+  var accueil1 = V.accueil;
+  V.accueil = function (a, b) { var h = accueil1(a, b), c = carteInstall(); if (!c) return h; var i = h.indexOf('<div class="card niveau"'); return i >= 0 ? h.slice(0, i) + c + h.slice(i) : c + h; };
+
   /* ───── Nouvelles sources du quiz chrono (solo et partie à plusieurs, pour jouer en classe) ───── */
   function qcmDe(q, ok, faux, ex) { var o = [ok]; faux.forEach(function (f) { if (o.length < 4 && f != null && o.indexOf(String(f)) < 0) o.push(String(f)); }); return { q: q, ok: ok, opts: shuffle(o), ex: ex }; }
   var F = function (x) { return window.PlusAuto ? window.PlusAuto.fmt(x) : String(x); };

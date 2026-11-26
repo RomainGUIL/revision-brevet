@@ -714,3 +714,10 @@ a.tile .ico { width: 22px; height: 22px; }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 @media (max-width: 640px) { .pacols { grid-template-columns: 1fr; } .pmot { font-size: 1.25rem; } }
 .clavier .btn[disabled] { opacity: .85; }
+.fiche-print .schema-f { break-inside: avoid; margin: .5rem 0 .8rem; padding: .6rem; }
+.fiche-print .schema { max-width: 560px; }
+@media print { .fiche-print .schema-f { border-color: #bbb; } }
+.card.install { border-color: var(--accent); background: color-mix(in srgb, var(--soft) 55%, var(--card)); }
+.card.install .row.sp { align-items: center; gap: 1rem; }
+/* Cases mises en valeur des schémas : fond plus clair pour que le petit texte reste lisible */
+.sv-box.sv-hi { fill: color-mix(in srgb, var(--accent) 26%, var(--card)); }

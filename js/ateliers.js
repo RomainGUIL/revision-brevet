@@ -195,7 +195,10 @@
     ca.clic = ll; ca.d = km(ll, [c[1], c[2]]); ca.pts = ca.d <= 20 ? 100 : Math.max(0, Math.round(100 - (ca.d - 20) * 100 / 230)); ca.score += ca.pts;
     quest('carte'); E.rerender();
   });
-  document.addEventListener('change', function (e) { if (e.target.id === 'cafl') { V.carte.f.fl = e.target.checked; E.rerender(); } });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'cafl') { V.carte.f.fl = e.target.checked; E.rerender(); }
+    if (e.target.id === 'ficheSch') { V.fiches.sch = e.target.checked; E.rerender(); }   // fiches à imprimer : avec ou sans les schémas
+  });
 
   /* ───── 3) Réécriture guidée ───── */
   var RE = window.REECRITURES || [], rx = null;
